@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dasha Mahavidya — Living Frequency</title>
+<meta property="og:title" content="Find your living Mahavidya frequency" />
+<meta property="og:description" content="Ten goddesses, ten directions. Which one is moving through you right now?" />
+<meta name="twitter:card" content="summary_large_image" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js"></script>
+<style>
+  :root {
+    --bg: #0F0A1E;
+    --bg-soft: #1A1530;
+    --bg-card: #1F1838;
+    --saffron: #FF9933;
+    --gold: #D4AF37;
+    --cream: #F4EBD0;
+    --cream-soft: #C9BFAE;
+    --maroon: #6B1E2F;
+    --indigo-line: #2D2347;
+  }
+  html, body { background: var(--bg); color: var(--cream); font-family: 'Inter', sans-serif; }
+  body {
+    background-image:
+      radial-gradient(ellipse at top, rgba(255,153,51,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom, rgba(107,30,47,0.15) 0%, transparent 50%),
+      var(--bg);
+    min-height: 100vh;
+  }
+  .serif { font-family: 'Cormorant Garamond', serif; }
+  .devanagari { font-family: 'Tiro Devanagari Sanskrit', serif; }
+  .text-saffron { color: var(--saffron); }
+  .text-gold { color: var(--gold); }
+  .text-cream { color: var(--cream); }
+  .text-cream-soft { color: var(--cream-soft); }
+  .bg-card { background: var(--bg-card); }
+  .border-indigo-line { border-color: var(--indigo-line); }
+
+  .btn-primary {
+    background: var(--saffron);
+    color: #1A0F00;
+    font-weight: 500;
+    padding: 14px 28px;
+    border-radius: 2px;
+    letter-spacing: 0.02em;
+    transition: all 0.3s ease;
+    border: 1px solid var(--saffron);
+  }
+  .btn-primary:hover { background: var(--gold); border-color: var(--gold); transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--cream);
+    font-weight: 400;
+    padding: 14px 28px;
+    border-radius: 2px;
+    border: 1px solid var(--indigo-line);
+    transition: all 0.3s ease;
+  }
+  .btn-ghost:hover { border-color: var(--saffron); color: var(--saffron); }
+
+  .fade-in { animation: fadeIn 0.6s ease forwards; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .breathe { animation: breathe 4s ease-in-out infinite; }
+  @keyframes breathe { 0%, 100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.04); opacity: 1; } }
+  .slow-spin { animation: slowSpin 60s linear infinite; }
+  @keyframes slowSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .pulse-glow { animation: pulseGlow 3s ease-in-out infinite; }
+  @keyframes pulseGlow { 0%, 100% { filter: drop-shadow(0 0 8px rgba(255,153,51,0.4)); } 50% { filter: drop-shadow(0 0 18px rgba(255,153,51,0.7)); } }
+
+  .yantra-bg {
+    position: absolute;
+    opacity: 0.07;
+    pointer-events: none;
+  }
+
+  /* watermark sri yantra on landing */
+  .watermark {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    opacity: 0.04;
+    z-index: 0;
+  }
+
+  .progress-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--indigo-line); transition: all 0.3s; }
+  .progress-dot.active { background: var(--saffron); transform: scale(1.3); }
+  .progress-dot.done { background: var(--gold); }
+
+  .option-card {
+    background: var(--bg-card);
+    border: 1px solid var(--indigo-line);
+    border-radius: 4px;
+    padding: 18px 20px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-align: left;
+  }
+  .option-card:hover { border-color: var(--saffron); transform: translateY(-2px); background: #251D44; }
+  .option-card.selected { border-color: var(--saffron); background: #2A2147; }
+
+  .vidya-card {
+    background: var(--bg-card);
+    border: 1px solid var(--indigo-line);
+    border-radius: 4px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .vidya-card:hover { border-color: var(--saffron); transform: translateY(-3px); }
+  .vidya-card-yantra {
+    position: absolute; top: 50%; right: -20px; transform: translateY(-50%);
+    opacity: 0.12; pointer-events: none; transition: opacity 0.3s, transform 0.6s;
+  }
+  .vidya-card:hover .vidya-card-yantra { opacity: 0.25; transform: translateY(-50%) rotate(15deg); }
+
+  .loading-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--saffron); margin: 0 3px; animation: loadBlink 1.4s infinite both; }
+  .loading-dot:nth-child(2) { animation-delay: 0.2s; }
+  .loading-dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes loadBlink { 0%, 80%, 100% { opacity: 0.3; } 40% { opacity: 1; } }
+
+  .share-card-hidden {
+    position: absolute;
+    left: -99999px;
+    top: 0;
+    width: 1080px;
+    height: 1350px;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--indigo-line); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--saffron); }
+
+  /* Mobile tweaks */
+  @media (max-width: 640px) {
+    .desktop-only { display: none; }
+  }
+
+  /* prevent layout shift when nav present */
+  .screen { position: relative; z-index: 1; }
+</style>
+</head>
+<body>
+
+<!-- WATERMARK (Sri Yantra silhouette) -->
+<div class="watermark">
+  <svg width="600" height="600" viewBox="0 0 200 200" class="slow-spin">
+    <g stroke="#FF9933" stroke-width="0.4" fill="none">
+      <circle cx="100" cy="100" r="90"/>
+      <circle cx="100" cy="100" r="78"/>
+      <!-- Sri Yantra inner triangles -->
+      <polygon points="100,30 30,150 170,150"/>
+      <polygon points="100,170 30,55 170,55"/>
+      <polygon points="100,55 50,140 150,140"/>
+      <polygon points="100,145 50,60 150,60"/>
+      <polygon points="100,75 65,130 135,130"/>
+      <polygon points="100,125 65,75 135,75"/>
+      <circle cx="100" cy="100" r="4" fill="#FF9933"/>
+    </g>
+  </svg>
+</div>
+
+<div id="app" class="relative z-10 min-h-screen"></div>
+
+<!-- Hidden share card for export -->
+<div id="share-card-mount" class="share-card-hidden"></div>
+
+<script>
+/* ===========================================================
+   DATA: TEN MAHAVIDYAS
+   Sources: Mahabhagavata Purana, Todala Tantra, Kalika Purana,
+   Devi Bhagavatam, Saundarya Lahari (Adi Shankara),
+   David Frawley — Tantric Yoga and the Wisdom Goddesses.
+   =========================================================== */
+
+const MAHAVIDYAS = [
+  {
+    id: 'kali', order: 1,
+    sanskrit: 'काली', name: 'Kālī',
+    epithet: 'The Devourer of Time',
+    bija: 'क्रीं', bijaRoman: 'Krīṃ',
+    mantra: 'ॐ क्रीं कालिकायै नमः',
+    mantraRoman: 'Om Krīṃ Kālikāyai Namaḥ',
+    direction: 'North',
+    element: 'Time (Kāla) / Void',
+    planet: 'Saturn (Śani)',
+    chakra: 'Mūlādhāra → transcendent',
+    color: '#1A1A2E', accent: '#8B5CF6',
+    audioHz: 256,
+    iconography: 'Four-armed, dark as a storm cloud, garland of severed heads, freshly cut head in one hand, sword in another, abhaya and varada mudras in the other two. Stands on Śiva-as-corpse (śava).',
+    origin: 'First form Sati assumed when Śiva tried to leave. She is the Adi-Mahavidya — the primary one — from whom the other nine emanate.',
+    frequency: 'Time eating illusion. The part of you that has stopped performing. When everything you built is being recomposted into something truer.',
+    shadow: 'Nihilism. Depression that mistakes itself for awakening. Paralysis at infinite scale.',
+    light: 'Liberation from time. Ego-death as homecoming. The freedom that lives on the other side of grief.',
+    siddhi: 'Mokṣa — liberation',
+    consort: 'Mahākāla',
+    sourceText: 'Karpurādi Stotra, Mahānirvāṇa Tantra, Kālikā Purāṇa',
+    sadhana: 'Face north at Brahma muhūrta (4–5am). 108 repetitions of क्रीं in silence. Sit on the floor, spine free, eyes soft. Don\'t ask her for anything — let her ask of you.',
+    deepen: 'A 9-night Kālī sādhanā begins on the new moon: each night, sit before a single candle in a north-facing room and offer one attachment you are willing to let her devour. Don\'t name what she should keep. She knows.',
+  },
+  {
+    id: 'tara', order: 2,
+    sanskrit: 'तारा', name: 'Tārā',
+    epithet: 'She Who Crosses Us Over',
+    bija: 'स्त्रीं', bijaRoman: 'Strīṃ',
+    mantra: 'ॐ ह्रीं स्त्रीं हुं फट्',
+    mantraRoman: 'Om Hrīṃ Strīṃ Hum Phaṭ',
+    direction: 'Northwest',
+    element: 'Water (Apas)',
+    planet: 'Jupiter (Bṛhaspati / Guru)',
+    chakra: 'Anāhata / Viśuddha',
+    color: '#1E3A5F', accent: '#06B6D4',
+    audioHz: 341,
+    iconography: 'Blue-black, four-armed, holds scissors that cut all attachment, a lotus, a sword, and a skull-cup. Stands on a corpse. Matted hair (jaṭā). Tongue extended.',
+    origin: 'Second form. When the cosmic ocean was churned and Śiva drank the halāhala poison, Tārā arose to nurse him — her name meaning "the one who carries across."',
+    frequency: 'The inner voice that says "I will get you across this." Felt most strongly mid-passage, when the far shore is still invisible.',
+    shadow: 'Spiritual bypassing. Savior complex. Using faith as a shield against grief.',
+    light: 'Devotion that survives the dark night. Faith in the unseen guide. Knowing without seeing.',
+    siddhi: 'Tāraṇa — the power to ferry self and others through dissolution',
+    consort: 'Akṣobhya / Tāra-Bhairava',
+    sourceText: 'Tārā Tantra, Brahma Yāmala, Mahāvidyā literature',
+    sadhana: 'Face northwest at twilight, ideally near water. 108 repetitions of स्त्रीं with hands cupped in your lap as if holding a small boat. Imagine the boat is you.',
+    deepen: 'For 11 nights, write down one thing you cannot let go of — and one thing you wish someone would carry for you. Burn or release into water on the 12th. Tārā\'s work is not letting go, it is being carried.',
+  },
+  {
+    id: 'tripura', order: 3,
+    sanskrit: 'त्रिपुर सुन्दरी', name: 'Tripura Sundarī (Ṣoḍaśī)',
+    epithet: 'Beauty of the Three Worlds',
+    bija: 'ऐं ह्रीं श्रीं', bijaRoman: 'Aiṃ Hrīṃ Śrīṃ',
+    mantra: 'ॐ ऐं ह्रीं श्रीं त्रिपुर सुन्दर्यै नमः',
+    mantraRoman: 'Om Aiṃ Hrīṃ Śrīṃ Tripura Sundaryai Namaḥ',
+    direction: 'Northeast',
+    element: 'Fire-of-bliss (Ānanda Agni)',
+    planet: 'Mercury / Moon (variant)',
+    chakra: 'Sahasrāra',
+    color: '#7C2D4A', accent: '#F472B6',
+    audioHz: 480,
+    iconography: 'A sixteen-year-old with the radiance of the rising sun, four-armed, holding noose, goad, sugarcane bow, and arrows of flowers. Seated on Śiva who reclines on a throne whose four legs are Brahmā, Viṣṇu, Rudra and Maheśvara.',
+    origin: 'After Kālī\'s destruction and Tārā\'s crossing comes Sundarī\'s bliss. She is the goddess of Śrī Vidyā — the most refined Tantric lineage. Her yantra is the Śrī Cakra.',
+    frequency: 'The sixteen-year-old radiance in you that hasn\'t yet been told beauty is dangerous. The substrate of consciousness experienced as sweetness.',
+    shadow: 'Spiritual narcissism. Ornamental practice. Aesthetics without ferocity.',
+    light: 'Bliss as the ground of being. Beauty that is not vanity but coronation.',
+    siddhi: 'Saundarya — beauty, sovereignty, the union of bhoga and mokṣa',
+    consort: 'Kāmeśvara Śiva',
+    sourceText: 'Saundarya Laharī (Ādi Śaṅkarācārya), Lalitā Sahasranāma, Tripura Sundarī Aṣṭakam',
+    sadhana: 'Face northeast at dawn. ऐं ह्रीं श्रीं 108 times with a single rose or red flower before you. Smile while you chant — Sundarī receives smiles as offerings.',
+    deepen: 'Begin a 40-day Śrī Vidyā arc: each morning, gaze at the Śrī Yantra for nine breaths before any other input. Notice how the world arrives in you differently when bliss has been seeded first.',
+  },
+  {
+    id: 'bhuvaneshwari', order: 4,
+    sanskrit: 'भुवनेश्वरी', name: 'Bhuvaneśvarī',
+    epithet: 'Queen of the World',
+    bija: 'ह्रीं', bijaRoman: 'Hrīṃ',
+    mantra: 'ॐ ह्रीं भुवनेश्वर्यै नमः',
+    mantraRoman: 'Om Hrīṃ Bhuvaneśvaryai Namaḥ',
+    direction: 'West',
+    element: 'Ākāśa (Space / Ether)',
+    planet: 'Moon (some lineages: Sun)',
+    chakra: 'Anāhata / Ājñā',
+    color: '#8B2635', accent: '#FCA5A5',
+    audioHz: 426,
+    iconography: 'Red-vermillion complexion, six-armed, body smeared with sandal paste. Holds lotus, goad, noose; two hands in abhaya and varada. The crescent moon as her diadem. Three eyes seeing past, present, future.',
+    origin: 'Fourth form. After destruction (Kālī), crossing (Tārā) and bliss (Sundarī), the goddess takes her seat as sovereign of the manifest cosmos itself.',
+    frequency: 'The witness — the spacious field in which all events arise and fall. The part of you that has nothing to defend because it already contains everything.',
+    shadow: 'Dissociation pretending to be witnessing. "I\'m just observing" as an escape from involvement.',
+    light: 'Spaciousness as a felt body. Sovereignty without grasping. The ease of being the room, not the furniture.',
+    siddhi: 'Aiśvarya — lordship, the throne-state',
+    consort: 'Tryambaka Śiva',
+    sourceText: 'Bhuvaneśvarī Tantra, Devī Bhāgavata Purāṇa, Lalitā Sahasranāma',
+    sadhana: 'Face west at sunset. 108 ह्रीं with your gaze on the open sky. Feel the breath enter and leave a body that is no longer your edge.',
+    deepen: 'For 9 days, take 20 minutes at dusk for "sky meditation" — eyes open, gaze soft and wide, no object. When the mind reaches for content, return to width. Bhuvaneśvarī teaches sovereignty as the refusal to contract.',
+  },
+  {
+    id: 'bhairavi', order: 5,
+    sanskrit: 'भैरवी', name: 'Bhairavī',
+    epithet: 'The Sacred Fire That Burns Away',
+    bija: 'हुं', bijaRoman: 'Huṃ',
+    mantra: 'ॐ ह्रीं भैरव्यै नमः',
+    mantraRoman: 'Om Hrīṃ Bhairavyai Namaḥ',
+    direction: 'South',
+    element: 'Agni (Fire)',
+    planet: 'Lagna (Ascendant) / Mars (variant)',
+    chakra: 'Maṇipūra',
+    color: '#7F1D1D', accent: '#EF4444',
+    audioHz: 320,
+    iconography: 'Red as a thousand suns, three-eyed, four-armed. Garland of severed heads. Vessel of blood, sword, abhaya and varada mudras. Smeared with the ash of cremation grounds.',
+    origin: 'Fifth form. She is the heat (tapas) that purifies — the wrath that is also a kind of love. The Bhairavī Rahasya names her as the consort of Kāla Bhairava.',
+    frequency: 'Sacred rage. The fire that knows what no longer belongs and burns it without apology. Tapas as a felt body state.',
+    shadow: 'Destructive anger. Burning bridges in panic. Conflating reactivity with discernment.',
+    light: 'Tapas — the heat that purifies. Anger as midwife to truth. The "no" that protects the deeper "yes."',
+    siddhi: 'Tapas-śakti — the power of austerity and inner heat',
+    consort: 'Kāla Bhairava',
+    sourceText: 'Bhairavī Rahasya, Rudrayāmala Tantra, Vijñāna Bhairava Tantra',
+    sadhana: 'Face south at noon. हुं 108 times with a lit lamp or candle before you. Let each chant feel like exhaling fire. Allow the body to heat.',
+    deepen: 'For 3 days, fast from one habit that you sense is rotting you — sugar, scrolling, complaining, whichever burns to give up. Sit before fire each evening. Bhairavī honors the small tapas more than the dramatic one.',
+  },
+  {
+    id: 'chinnamasta', order: 6,
+    sanskrit: 'छिन्नमस्ता', name: 'Chinnamastā',
+    epithet: 'She of the Severed Head',
+    bija: 'ह्रीं क्लीं ह्रीं', bijaRoman: 'Hrīṃ Klīṃ Hrīṃ',
+    mantra: 'श्रीं ह्रीं क्लीं ऐं वज्र वैरोचनीये हुं हुं फट् स्वाहा',
+    mantraRoman: 'Śrīṃ Hrīṃ Klīṃ Aiṃ Vajra Vairocanīye Hum Hum Phaṭ Svāhā',
+    direction: 'Above (Ūrdhva)',
+    element: 'Prāṇa / Ākāśa',
+    planet: 'Rāhu',
+    chakra: 'Sahasrāra (and the piercing of all chakras at once)',
+    color: '#7C2D12', accent: '#FB923C',
+    audioHz: 480,
+    iconography: 'Naked, decapitated. Holds her own head in one hand. Three streams of blood from the severed neck — one returns to her own mouth, the other two feed her attendants Ḍākinī and Varṇinī. Stands on the union of Kāma and Rati.',
+    origin: 'When her two attendants grew hungry on a riverbank, the goddess decapitated her own head to feed them with her blood. The three streams represent the three nāḍīs — iḍā, piṅgalā, and suṣumnā — and the awakening of kuṇḍalinī.',
+    frequency: 'The exact moment of surrender — the giving up of the head, the mind, the storyteller. The piercing of the crown felt as a clean, sharp arrival.',
+    shadow: 'Self-destruction wearing the costume of sacrifice. Burnout dressed as devotion.',
+    light: 'Ego-death experienced as feast for others. The kuṇḍalinī awakening that makes you nutrient instead of consumer.',
+    siddhi: 'Sahasrāra-bheda — the piercing of the crown chakra',
+    consort: 'Chinnamastaka',
+    sourceText: 'Chinnamastā Tantra, Ṣaṭ-Cakra-Nirūpaṇa, Tantrasāra',
+    sadhana: 'Face upward at midday. श्रीं ह्रीं क्लीं 108 times while tracing the spine in awareness from base to crown. Don\'t try to feel anything dramatic. Notice what feels alive.',
+    deepen: 'Begin a 21-day surrender practice: each evening, write the sentence "What is asking to die in me right now is ____" — and let her finish it. Don\'t edit. Then sit for 10 minutes. She works in cuts, not arguments.',
+  },
+  {
+    id: 'dhumavati', order: 7,
+    sanskrit: 'धूमावती', name: 'Dhūmāvatī',
+    epithet: 'The Widow Goddess / She of the Smoke',
+    bija: 'धूं', bijaRoman: 'Dhūṃ',
+    mantra: 'धूं धूं धूमावत्यै ठः ठः',
+    mantraRoman: 'Dhūṃ Dhūṃ Dhūmāvatyai Ṭhaḥ Ṭhaḥ',
+    direction: 'Southwest',
+    element: 'Vāyu / Smoke / Void',
+    planet: 'Ketu',
+    chakra: 'Maṇipūra (in its depleted aspect)',
+    color: '#374151', accent: '#9CA3AF',
+    audioHz: 220,
+    iconography: 'Old, gaunt, ugly, dressed in a white widow\'s sari. No ornaments. Rides a horseless chariot or a crow. Holds a winnowing basket. Hungry, alone.',
+    origin: 'One version: Sati, hungry, asked Śiva for food. He refused. She swallowed him — and was thereafter widow, having consumed her own husband. Another: she was born from the smoke of Sati\'s burning body. She is the only Mahāvidyā without a consort.',
+    frequency: 'The void that teaches when everything has been stripped away. The smoke-coloured wisdom of the long silence after loss.',
+    shadow: 'Depression as identity. Learned helplessness. False widowhood that won\'t accept new life.',
+    light: 'Wisdom that comes only from solitude. Freedom from roles, including the role of "the one who is healing."',
+    siddhi: 'Vairāgya — true detachment, and longevity beyond want',
+    consort: 'None — she is the widow',
+    sourceText: 'Prāṇatoṣiṇī Tantra, Brahma Yāmala, Śākta literature',
+    sadhana: 'Face southwest at dusk. धूं 108 times in a sparse, dim room. Offer nothing — she accepts the absence itself. Sit with what is missing.',
+    deepen: 'For 7 days, take an hour of solitude with no input — no music, no phone, no book. Just you and what arrives when nothing entertains the mind. Dhūmāvatī works through the texture of empty time.',
+  },
+  {
+    id: 'bagalamukhi', order: 8,
+    sanskrit: 'बगलामुखी', name: 'Bagalāmukhī',
+    epithet: 'She Who Paralyzes',
+    bija: 'ह्लीं', bijaRoman: 'Hlīṃ',
+    mantra: 'ॐ ह्लीं बगलामुखि सर्व दुष्टानां वाचं मुखं पदं स्तंभय जिह्वां कीलय बुद्धिं विनाशय ह्लीं ॐ स्वाहा',
+    mantraRoman: 'Om Hlīṃ Bagalāmukhi Sarva Duṣṭānāṃ Vācaṃ Mukhaṃ Padaṃ Stambhaya Jihvāṃ Kīlaya Buddhiṃ Vināśaya Hlīṃ Om Svāhā',
+    direction: 'Southeast',
+    element: 'Stillness (Stambha)',
+    planet: 'Mars (Maṅgala)',
+    chakra: 'Maṇipūra',
+    color: '#92400E', accent: '#FDE047',
+    audioHz: 320,
+    iconography: 'Brilliant yellow, sits on a golden throne. With her left hand she grips the tongue of a demon; with her right she raises a club. Wears yellow garments and gold ornaments.',
+    origin: 'When a cosmic storm threatened pralaya, Bagalāmukhī rose from a golden lake and stilled everything in mid-motion. She is the power that halts harmful momentum — physical, verbal, mental.',
+    frequency: 'The power of stillness. The pause that defeats reaction. The capacity to hold your tongue mid-curse.',
+    shadow: 'Paralysis dressed as discipline. Weaponized silence. Control as compensation for fear.',
+    light: 'Stambhana — the ability to stop a destructive momentum, in yourself or in the field around you.',
+    siddhi: 'Stambhana — paralysis of harmful forces, victory in disputes',
+    consort: 'Mahā-Rudra / Ekavakra Mahādeva',
+    sourceText: 'Mantra Mahārṇava, Bagalāmukhī Tantra',
+    sadhana: 'Face southeast at midnight or noon. ह्लीं 108 times. Wear yellow. Visualize one harmful word, thought, or action freezing mid-motion before you.',
+    deepen: 'For 9 days, practice the "one-second pause": before any reactive response (text, email, comment), pause for exactly one breath. Bagalāmukhī lives in that breath. Note how often the reaction never returns.',
+  },
+  {
+    id: 'matangi', order: 9,
+    sanskrit: 'मातंगी', name: 'Mātaṅgī',
+    epithet: 'The Outcaste Sarasvatī',
+    bija: 'ऐं', bijaRoman: 'Aiṃ',
+    mantra: 'ॐ ह्रीं ऐं श्रीं नमो भगवती उच्छिष्ट चाण्डालि श्री मातङ्गेश्वरी सर्वजनवशङ्करि स्वाहा',
+    mantraRoman: 'Om Hrīṃ Aiṃ Śrīṃ Namo Bhagavatī Ucchiṣṭa Cāṇḍāli Śrī Mātaṅgeśvarī Sarvajanavaśaṅkari Svāhā',
+    direction: 'East (variant: Northeast)',
+    element: 'Sound (Vāk / Nāda)',
+    planet: 'Sun (variant: Mercury)',
+    chakra: 'Viśuddha',
+    color: '#14532D', accent: '#22D3EE',
+    audioHz: 384,
+    iconography: 'Dark emerald-green, four-armed, plays the vīṇā. A parrot on her shoulder. Seated on a jeweled throne but called "Ucchiṣṭa Cāṇḍāli" — the outcaste who eats what others throw away.',
+    origin: 'In one episode, Lakṣmī and Pārvatī were eating with Śiva and food fell to the ground. From that "polluted" food Mātaṅgī arose — wisdom from precisely what convention rejects.',
+    frequency: 'Voice of the outsider. Knowing through unconventional channels — music, dream, instinct, taboo. The poet who refuses to sit in the right seat.',
+    shadow: 'Contrarianism as identity. Transgression for attention. Speaking just to provoke.',
+    light: 'Vāk-siddhi — the perfected word. Wisdom from the margins. Art that arrives because you weren\'t in the room when it was decided what counted.',
+    siddhi: 'Vāk-siddhi — perfect speech, poetic mastery, music, prophecy',
+    consort: 'Mātaṅga Śiva',
+    sourceText: 'Mātaṅgī Tantra, Śrī Vidyārṇava Tantra',
+    sadhana: 'Face east at any time. ऐं 108 times. Offer something normally rejected — leftover food, a half-finished poem, the version of yourself you usually edit out.',
+    deepen: 'For 11 days, write one line of unfiltered truth before any other writing. Don\'t correct it. Don\'t make it elegant. Mātaṅgī enters through the unrevised sentence.',
+  },
+  {
+    id: 'kamala', order: 10,
+    sanskrit: 'कमला', name: 'Kamalā',
+    epithet: 'The Lotus Goddess / Tantric Lakṣmī',
+    bija: 'श्रीं', bijaRoman: 'Śrīṃ',
+    mantra: 'ॐ ऐं ह्रीं श्रीं क्लीं सौः जगत्प्रसूत्यै नमः',
+    mantraRoman: 'Om Aiṃ Hrīṃ Śrīṃ Klīṃ Sauḥ Jagatprasūtyai Namaḥ',
+    direction: 'Center / Earth (Bhū)',
+    element: 'Earth (Pṛthvī) nourished by water',
+    planet: 'Venus (Śukra)',
+    chakra: 'Anāhata',
+    color: '#9F1239', accent: '#F9A8D4',
+    audioHz: 341,
+    iconography: 'Golden complexion, seated on a fully-opened lotus. Four elephants pour water over her from golden pots. Two hands hold lotuses; two are in abhaya and varada mudrās.',
+    origin: 'The final Mahāvidyā — abundance after the journey through destruction, crossing, bliss, sovereignty, fire, surrender, void, stillness, and voice. She is Lakṣmī in her Tantric, sovereign aspect.',
+    frequency: 'Embodied abundance. The body that knows it is enough. Wealth that includes the wealth of attention, friendship, sleep, beauty — not only money.',
+    shadow: 'Material grasping. Beauty as performance. Treating prosperity as proof of worth.',
+    light: 'Abundance as overflow rather than accumulation. The Lakṣmī-bhāva — the state in which welcome arrives because welcome is given.',
+    siddhi: 'Aiśvarya — wealth, comfort, fertility, grace in all directions',
+    consort: 'Sadāśiva / Viṣṇu (in her Lakṣmī aspect)',
+    sourceText: 'Lakṣmī Tantra, Śrī Sūkta (Ṛg Veda Khila), Mahāvidyā literature',
+    sadhana: 'Face the center/earth at sunrise. श्रीं 108 times. Offer fresh water or a single lotus / any flower in water. Let your first thought of the day be a quiet "thank you."',
+    deepen: 'For 21 days, end each evening with three lines of "what arrived today" — three specific things, not platitudes. Kamalā responds not to gratitude as a virtue but to gratitude as a record-keeping practice.',
+  },
+];
+
+const ID_TO_VIDYA = Object.fromEntries(MAHAVIDYAS.map(m => [m.id, m]));
+
+/* ===========================================================
+   DIAGNOSTIC QUESTIONS
+   Each option weights 2-3 Mahavidyas. The weights are designed
+   so that consistent answer-patterns produce sharp primaries.
+   =========================================================== */
+
+const QUESTIONS = [
+  {
+    id: 'q1',
+    text: 'Right now, your relationship to time feels most like —',
+    sub: 'There is no wrong answer. Choose the one that lands in the body.',
+    options: [
+      { label: 'Time is dissolving everything I built.', weights: { kali: 3, dhumavati: 1, chinnamasta: 1 } },
+      { label: 'I am being carried across deep water.', weights: { tara: 3, bhuvaneshwari: 1 } },
+      { label: 'I\'m mid-becoming — shedding old skin.', weights: { chinnamasta: 3, kali: 1, bhairavi: 1 } },
+      { label: 'Time has stopped. I\'m suspended in the in-between.', weights: { dhumavati: 3, bagalamukhi: 1 } },
+      { label: 'Time feels full — bliss is the substrate.', weights: { tripura: 3, kamala: 1 } },
+      { label: 'Time is mine to direct. I\'m sovereign of my hours.', weights: { bhuvaneshwari: 3, tripura: 1 } },
+    ],
+  },
+  {
+    id: 'q2',
+    text: 'What is asking to be transformed in you right now?',
+    sub: '',
+    options: [
+      { label: 'My ego — the self-importance I carry around.', weights: { kali: 3, chinnamasta: 2 } },
+      { label: 'My fear — what stops me from beginning.', weights: { tara: 2, bhairavi: 2 } },
+      { label: 'My self-image — who I think I am.', weights: { chinnamasta: 3, matangi: 1 } },
+      { label: 'An external force or person harming me.', weights: { bagalamukhi: 3, bhairavi: 1 } },
+      { label: 'My attachment — to a role, person, identity.', weights: { dhumavati: 3, kali: 1 } },
+      { label: 'Nothing is wrong. I want to nurture what\'s blooming.', weights: { kamala: 3, tripura: 1 } },
+    ],
+  },
+  {
+    id: 'q3',
+    text: 'Which element is loudest in your body today?',
+    sub: 'Notice where attention pools when you close your eyes.',
+    options: [
+      { label: 'Fire — heat, passion, the need to burn something.', weights: { bhairavi: 3, kali: 1 } },
+      { label: 'Void — numbness, deep silence, or fatigue.', weights: { dhumavati: 3, kali: 1 } },
+      { label: 'Space — openness, awareness, room to breathe.', weights: { bhuvaneshwari: 3, tripura: 1 } },
+      { label: 'Sound — I need to speak, sing, or create.', weights: { matangi: 3, tripura: 1 } },
+      { label: 'Water — longing, devotion, emotional movement.', weights: { tara: 3, kamala: 1 } },
+      { label: 'Earth — groundedness, the simple satisfaction of being fed.', weights: { kamala: 3, bhuvaneshwari: 1 } },
+    ],
+  },
+  {
+    id: 'q4',
+    text: 'The texture of your inner voice this week is —',
+    sub: '',
+    options: [
+      { label: 'Silent. Beyond words.', weights: { kali: 2, dhumavati: 2 } },
+      { label: 'Fierce. Burning with what needs to be said.', weights: { bhairavi: 3, kali: 1 } },
+      { label: 'Melodic. Wanting to make something beautiful.', weights: { matangi: 2, tripura: 2 } },
+      { label: 'Paralyzed. The words won\'t come.', weights: { bagalamukhi: 3, dhumavati: 1 } },
+      { label: 'Wild. Saying things the room doesn\'t want.', weights: { matangi: 3, bhairavi: 1 } },
+      { label: 'Tender. Devotional. Mantric.', weights: { tripura: 3, tara: 1 } },
+    ],
+  },
+  {
+    id: 'q5',
+    text: 'Your current relationship to the world is —',
+    sub: '',
+    options: [
+      { label: 'Sovereign. I rule my own kingdom calmly.', weights: { bhuvaneshwari: 3, tripura: 1 } },
+      { label: 'Withdrawing. The world is too much; I\'m in retreat.', weights: { dhumavati: 3, kali: 1 } },
+      { label: 'Abundant. Things are flowing toward me.', weights: { kamala: 3, tripura: 1 } },
+      { label: 'In transformation. Shedding, surrendering, becoming.', weights: { chinnamasta: 3, kali: 1 } },
+      { label: 'In battle. Defending what\'s mine.', weights: { bagalamukhi: 3, bhairavi: 1 } },
+      { label: 'In intimate communion with the sacred.', weights: { tara: 2, tripura: 2 } },
+    ],
+  },
+  {
+    id: 'q6',
+    text: 'The kind of guide your soul is asking for is —',
+    sub: '',
+    options: [
+      { label: 'A destroyer who burns my illusions.', weights: { kali: 3, bhairavi: 2 } },
+      { label: 'A savior who crosses me to the other shore.', weights: { tara: 3, bhuvaneshwari: 1 } },
+      { label: 'A lover who reveals beauty in everything.', weights: { tripura: 3, kamala: 1 } },
+      { label: 'A mother who holds the whole cosmos.', weights: { bhuvaneshwari: 3, kamala: 1 } },
+      { label: 'A widow who teaches detachment by example.', weights: { dhumavati: 3 } },
+      { label: 'An outcaste who breaks all the rules.', weights: { matangi: 3, chinnamasta: 1 } },
+      { label: 'A paralyzer who stops what\'s harming me.', weights: { bagalamukhi: 3 } },
+    ],
+  },
+  {
+    id: 'q7',
+    text: 'Of these siddhis (spiritual gifts), which one calls to you?',
+    sub: 'Not the one you should want — the one you actually want.',
+    options: [
+      { label: 'Mokṣa — liberation from the wheel of time.', weights: { kali: 3, chinnamasta: 1 } },
+      { label: 'Tāraṇa — being carried, and carrying others.', weights: { tara: 3 } },
+      { label: 'Saundarya — bliss, sweetness, sovereignty.', weights: { tripura: 3, kamala: 1 } },
+      { label: 'Aiśvarya — sovereign space, the throne-state.', weights: { bhuvaneshwari: 3 } },
+      { label: 'Tapas-śakti — the fire that purifies.', weights: { bhairavi: 3 } },
+      { label: 'Stambhana — power to still harmful momentum.', weights: { bagalamukhi: 3 } },
+      { label: 'Vāk-siddhi — the perfected word.', weights: { matangi: 3 } },
+      { label: 'Dhana — abundance flowing toward me.', weights: { kamala: 3, tripura: 1 } },
+      { label: 'Vairāgya — true detachment, the wisdom of solitude.', weights: { dhumavati: 3, kali: 1 } },
+    ],
+  },
+];
+
+/* Weekday → Planet → Mahavidya  (Vāra system, fallback when no birth time) */
+const WEEKDAY_NATAL = {
+  0: { day: 'Sunday',    planet: 'Sun',     vidya: 'matangi'      }, // Ravivar
+  1: { day: 'Monday',    planet: 'Moon',    vidya: 'bhuvaneshwari'}, // Somavar
+  2: { day: 'Tuesday',   planet: 'Mars',    vidya: 'bagalamukhi'  }, // Mangalvar
+  3: { day: 'Wednesday', planet: 'Mercury', vidya: 'tripura'      }, // Budhvar
+  4: { day: 'Thursday',  planet: 'Jupiter', vidya: 'tara'         }, // Guruvar
+  5: { day: 'Friday',    planet: 'Venus',   vidya: 'kamala'       }, // Shukravar
+  6: { day: 'Saturday',  planet: 'Saturn',  vidya: 'kali'         }, // Shanivar
+};
+
+/* ===========================================================
+   JYOTISH — Vimśottarī Mahādaśā system
+   When birth time + timezone are provided, we compute:
+     · Janma Nakṣatra (Moon's birth constellation)
+     · Currently running Mahādaśā (planetary chapter, 6-19 yrs)
+     · Currently running Antardaśā (sub-period, months-years)
+   Using simplified Moon longitude formula (Jean Meeus, ~0.5° acc.)
+   and Lahiri ayanāṃśa (~1' accuracy for modern era).
+   =========================================================== */
+
+const NAKSHATRAS = [
+  { name: 'Aśvinī',           deva: 'अश्विनी',         lord: 'Ketu' },
+  { name: 'Bharaṇī',          deva: 'भरणी',            lord: 'Venus' },
+  { name: 'Kṛttikā',          deva: 'कृत्तिका',        lord: 'Sun' },
+  { name: 'Rohiṇī',           deva: 'रोहिणी',          lord: 'Moon' },
+  { name: 'Mṛgaśirā',         deva: 'मृगशिरा',         lord: 'Mars' },
+  { name: 'Ārdrā',            deva: 'आर्द्रा',         lord: 'Rahu' },
+  { name: 'Punarvasu',        deva: 'पुनर्वसु',        lord: 'Jupiter' },
+  { name: 'Puṣya',            deva: 'पुष्य',           lord: 'Saturn' },
+  { name: 'Āśleṣā',           deva: 'आश्लेषा',         lord: 'Mercury' },
+  { name: 'Maghā',            deva: 'मघा',             lord: 'Ketu' },
+  { name: 'Pūrva Phalgunī',   deva: 'पूर्व फाल्गुनी',  lord: 'Venus' },
+  { name: 'Uttara Phalgunī',  deva: 'उत्तर फाल्गुनी',  lord: 'Sun' },
+  { name: 'Hasta',            deva: 'हस्त',            lord: 'Moon' },
+  { name: 'Citrā',            deva: 'चित्रा',          lord: 'Mars' },
+  { name: 'Svātī',            deva: 'स्वाती',          lord: 'Rahu' },
+  { name: 'Viśākhā',          deva: 'विशाखा',          lord: 'Jupiter' },
+  { name: 'Anurādhā',         deva: 'अनुराधा',         lord: 'Saturn' },
+  { name: 'Jyeṣṭhā',          deva: 'ज्येष्ठा',        lord: 'Mercury' },
+  { name: 'Mūla',             deva: 'मूल',             lord: 'Ketu' },
+  { name: 'Pūrva Āṣāḍhā',     deva: 'पूर्वाषाढा',      lord: 'Venus' },
+  { name: 'Uttara Āṣāḍhā',    deva: 'उत्तराषाढा',      lord: 'Sun' },
+  { name: 'Śravaṇa',          deva: 'श्रवण',           lord: 'Moon' },
+  { name: 'Dhaniṣṭhā',        deva: 'धनिष्ठा',         lord: 'Mars' },
+  { name: 'Śatabhiṣā',        deva: 'शतभिषा',          lord: 'Rahu' },
+  { name: 'Pūrva Bhādrapadā', deva: 'पूर्व भाद्रपदा',  lord: 'Jupiter' },
+  { name: 'Uttara Bhādrapadā',deva: 'उत्तर भाद्रपदा',  lord: 'Saturn' },
+  { name: 'Revatī',           deva: 'रेवती',           lord: 'Mercury' },
+];
+
+const DASHA_ORDER = ['Ketu','Venus','Sun','Moon','Mars','Rahu','Jupiter','Saturn','Mercury'];
+const DASHA_DURATIONS = {
+  Ketu: 7, Venus: 20, Sun: 6, Moon: 10, Mars: 7,
+  Rahu: 18, Jupiter: 16, Saturn: 19, Mercury: 17
+}; // total 120 years
+
+const GRAHA_TO_VIDYA = {
+  Sun: 'matangi',           // Ravi → Mātaṅgī
+  Moon: 'bhuvaneshwari',    // Candra → Bhuvaneśvarī
+  Mars: 'bagalamukhi',      // Maṅgala → Bagalāmukhī
+  Mercury: 'tripura',       // Budha → Tripura Sundarī
+  Jupiter: 'tara',          // Bṛhaspati → Tārā
+  Venus: 'kamala',          // Śukra → Kamalā
+  Saturn: 'kali',           // Śani → Kālī
+  Rahu: 'chinnamasta',      // Rāhu → Chinnamastā (unlocked only via Vimśottarī)
+  Ketu: 'dhumavati',        // Ketu → Dhūmāvatī (unlocked only via Vimśottarī)
+};
+
+const GRAHA_DEVA = {
+  Sun: 'Sūrya', Moon: 'Candra', Mars: 'Maṅgala', Mercury: 'Budha',
+  Jupiter: 'Bṛhaspati', Venus: 'Śukra', Saturn: 'Śani',
+  Rahu: 'Rāhu', Ketu: 'Ketu',
+};
+
+function julianDayUTC(year, month, day, hour, minute) {
+  // Returns Julian Day from UTC components.
+  return Date.UTC(year, month-1, day, hour, minute) / 86400000 + 2440587.5;
+}
+
+function moonSiderealLongitude(jd) {
+  // Simplified ELP-2000 from Meeus, Astronomical Algorithms.
+  // Accurate to ~0.5° — well within nakshatra width (13°20').
+  const T = (jd - 2451545.0) / 36525;
+  const toRad = Math.PI / 180;
+
+  const L  = 218.3164477 + 481267.88123421 * T;
+  const D  = 297.8501921 + 445267.1114034  * T;
+  const M  = 357.5291092 +  35999.0502909  * T;
+  const Mp = 134.9633964 + 477198.8675055  * T;
+  const F  =  93.2720950 + 483202.0175233  * T;
+
+  let dL = 0;
+  dL += 6.289 * Math.sin(Mp * toRad);
+  dL -= 1.274 * Math.sin((Mp - 2*D) * toRad);
+  dL += 0.658 * Math.sin(2*D * toRad);
+  dL += 0.214 * Math.sin(2*Mp * toRad);
+  dL -= 0.186 * Math.sin(M * toRad);
+  dL -= 0.114 * Math.sin(2*F * toRad);
+  dL += 0.059 * Math.sin((2*Mp - 2*D) * toRad);
+  dL += 0.057 * Math.sin((Mp - 2*D + M) * toRad);
+  dL += 0.053 * Math.sin((Mp + 2*D) * toRad);
+  dL += 0.046 * Math.sin((2*D - M) * toRad);
+  dL += 0.041 * Math.sin((Mp - M) * toRad);
+  dL -= 0.035 * Math.sin(D * toRad);
+  dL -= 0.031 * Math.sin((Mp + M) * toRad);
+
+  const tropicalLon = ((L + dL) % 360 + 360) % 360;
+
+  // Lahiri ayanamsa — official value 23.85° at J2000, +50.27"/yr ≈ 1.3963°/century
+  const ayanamsa = 23.85 + 1.3963 * T;
+  return ((tropicalLon - ayanamsa) % 360 + 360) % 360;
+}
+
+function computeJyotish(birthDateStr, birthTimeStr, tzOffsetHours) {
+  if (!birthDateStr) return null;
+  const [y, mo, d] = birthDateStr.split('-').map(Number);
+  let h = 12, mi = 0;
+  let hasTime = false;
+  if (birthTimeStr && /^\d{1,2}:\d{2}$/.test(birthTimeStr)) {
+    const parts = birthTimeStr.split(':').map(Number);
+    h = parts[0]; mi = parts[1];
+    hasTime = true;
+  }
+  const tz = (tzOffsetHours === null || tzOffsetHours === undefined) ? 0 : tzOffsetHours;
+
+  // Build UTC ms for birth instant: local time at given tz → UTC
+  const tzMs = tz * 3600 * 1000;
+  const birthMs = Date.UTC(y, mo-1, d, h, mi) - tzMs;
+  const jd = birthMs / 86400000 + 2440587.5;
+
+  const moonLon = moonSiderealLongitude(jd);
+  const nakLen = 360 / 27; // 13°20'
+  const nakshNum = Math.floor(moonLon / nakLen);
+  const nakshatra = NAKSHATRAS[nakshNum];
+  const fractionInNak = (moonLon / nakLen) - nakshNum;
+
+  const startLord = nakshatra.lord;
+  const startLordIdx = DASHA_ORDER.indexOf(startLord);
+  const firstDashaUsed = fractionInNak * DASHA_DURATIONS[startLord];
+
+  const nowMs = Date.now();
+  const yearMs = 365.2422 * 86400 * 1000;
+  const ageYears = (nowMs - birthMs) / yearMs;
+
+  // Walk forward from birth to find current mahadasha
+  let lordIdx = startLordIdx;
+  let currentLord = startLord;
+  let dashaStartAge = -firstDashaUsed;
+  let dashaEndAge = DASHA_DURATIONS[startLord] - firstDashaUsed;
+
+  while (ageYears >= dashaEndAge) {
+    lordIdx = (lordIdx + 1) % 9;
+    currentLord = DASHA_ORDER[lordIdx];
+    dashaStartAge = dashaEndAge;
+    dashaEndAge += DASHA_DURATIONS[currentLord];
+  }
+
+  // Antardasha within current mahadasha
+  const yearsIntoCurrentDasha = ageYears - dashaStartAge;
+  const currDashaDuration = DASHA_DURATIONS[currentLord];
+  let antarElapsed = 0;
+  let currentAntar = currentLord;
+  let antarStartYears = 0, antarEndYears = 0;
+
+  for (let i = 0; i < 9; i++) {
+    const antarLord = DASHA_ORDER[(lordIdx + i) % 9];
+    const antarLen = (currDashaDuration * DASHA_DURATIONS[antarLord]) / 120;
+    if (antarElapsed + antarLen > yearsIntoCurrentDasha) {
+      currentAntar = antarLord;
+      antarStartYears = antarElapsed;
+      antarEndYears = antarElapsed + antarLen;
+      break;
+    }
+    antarElapsed += antarLen;
+  }
+
+  return {
+    hasTime,
+    moonLon,
+    nakshatra,
+    nakshatraIndex: nakshNum,
+    janmaLord: startLord,
+    janmaGoddess: GRAHA_TO_VIDYA[startLord],
+    currentMahadasha: currentLord,
+    mahadashaGoddess: GRAHA_TO_VIDYA[currentLord],
+    mahadashaStartMs: birthMs + dashaStartAge * yearMs,
+    mahadashaEndMs: birthMs + dashaEndAge * yearMs,
+    mahadashaYearsRemaining: Math.max(0, dashaEndAge - ageYears),
+    currentAntardasha: currentAntar,
+    antardashaGoddess: GRAHA_TO_VIDYA[currentAntar],
+    antardashaStartMs: birthMs + (dashaStartAge + antarStartYears) * yearMs,
+    antardashaEndMs: birthMs + (dashaStartAge + antarEndYears) * yearMs,
+  };
+}
+
+function fmtMonthYear(ms) {
+  return new Date(ms).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+}
+function fmtRemaining(years) {
+  if (years > 1) return years.toFixed(1) + ' yrs left';
+  const months = Math.round(years * 12);
+  return months + (months === 1 ? ' month left' : ' months left');
+}
+
+// Common timezone offsets, anchored to major cities
+const TZ_OPTIONS = [
+  { label: 'India · IST', offset: 5.5 },
+  { label: 'UK · GMT', offset: 0 },
+  { label: 'Europe · CET', offset: 1 },
+  { label: 'Europe · EET', offset: 2 },
+  { label: 'Gulf · GST (Dubai)', offset: 4 },
+  { label: 'Pakistan · PKT', offset: 5 },
+  { label: 'Nepal · NPT', offset: 5.75 },
+  { label: 'Bangladesh · BST', offset: 6 },
+  { label: 'Thailand · ICT (Bangkok/HCMC)', offset: 7 },
+  { label: 'Singapore / Hong Kong · SGT', offset: 8 },
+  { label: 'Japan · JST', offset: 9 },
+  { label: 'Australia · AEST (Sydney)', offset: 10 },
+  { label: 'New Zealand · NZST', offset: 12 },
+  { label: 'US Eastern · EST', offset: -5 },
+  { label: 'US Central · CST', offset: -6 },
+  { label: 'US Mountain · MST', offset: -7 },
+  { label: 'US Pacific · PST', offset: -8 },
+  { label: 'Brazil · BRT', offset: -3 },
+  { label: 'Mexico · CST', offset: -6 },
+];
+
+function detectBrowserTz() {
+  return -new Date().getTimezoneOffset() / 60;
+}
+
+/* ===========================================================
+   STATE
+   =========================================================== */
+let state = {
+  screen: 'landing',
+  encyclopediaSelected: null,
+  birthDate: null,
+  birthTime: null,
+  tzOffset: null,         // hours from UTC (e.g. 5.5)
+  diagnosticAnswers: {},
+  qIndex: 0,
+  result: null,
+  audioCtx: null,
+  currentOsc: null,
+};
+
+/* ===========================================================
+   YANTRAS — programmatic SVGs per Mahavidya
+   =========================================================== */
+
+function yantraSVG(id, size = 200) {
+  const v = ID_TO_VIDYA[id];
+  const c = v.accent;
+  const s = size;
+  const cx = s/2, cy = s/2;
+
+  let inner = '';
+  switch(id) {
+    case 'kali':
+      inner = `
+        <circle cx="${cx}" cy="${cy}" r="${s*0.45}" stroke="${c}" stroke-width="1" fill="none"/>
+        <polygon points="${cx},${cy-s*0.35} ${cx-s*0.32},${cy+s*0.22} ${cx+s*0.32},${cy+s*0.22}" stroke="${c}" stroke-width="1.2" fill="none" transform="rotate(180 ${cx} ${cy})"/>
+        <polygon points="${cx},${cy-s*0.25} ${cx-s*0.22},${cy+s*0.15} ${cx+s*0.22},${cy+s*0.15}" stroke="${c}" stroke-width="0.8" fill="none" transform="rotate(180 ${cx} ${cy})"/>
+        <circle cx="${cx}" cy="${cy}" r="3" fill="${c}"/>
+      `;
+      break;
+    case 'tara':
+      inner = `
+        <circle cx="${cx}" cy="${cy}" r="${s*0.45}" stroke="${c}" stroke-width="1" fill="none"/>
+        <g transform="translate(${cx} ${cy})">
+          ${[0,45,90,135,180,225,270,315].map(a => `
+            <ellipse cx="0" cy="-${s*0.28}" rx="${s*0.08}" ry="${s*0.16}" stroke="${c}" stroke-width="0.8" fill="none" transform="rotate(${a})"/>
+          `).join('')}
+        </g>
+        <polygon points="${cx},${cy+s*0.18} ${cx-s*0.18},${cy-s*0.12} ${cx+s*0.18},${cy-s*0.12}" stroke="${c}" stroke-width="1.2" fill="none" transform="rotate(180 ${cx} ${cy})"/>
+        <circle cx="${cx}" cy="${cy}" r="2.5" fill="${c}"/>
+      `;
+      break;
+    case 'tripura':
+      // Sri Yantra simplified — 9 interlocking triangles
+      inner = `
+        <circle cx="${cx}" cy="${cy}" r="${s*0.46}" stroke="${c}" stroke-width="1" fill="none"/>
+        <circle cx="${cx}" cy="${cy}" r="${s*0.40}" stroke="${c}" stroke-width="0.6" fill="none"/>
+        <!-- 4 upward triangles -->
+        <polygon points="${cx},${cy-s*0.38} ${cx-s*0.33},${cy+s*0.18} ${cx+s*0.33},${cy+s*0.18}" stroke="${c}" stroke-width="0.7" fill="none"/>
+        <polygon points="${cx},${cy-s*0.28} ${cx-s*0.24},${cy+s*0.12} ${cx+s*0.24},${cy+s*0.12}" stroke="${c}" stroke-width="0.7" fill="none"/>
+        <polygon points="${cx},${cy-s*0.18} ${cx-s*0.16},${cy+s*0.08} ${cx+s*0.16},${cy+s*0.08}" stroke="${c}" stroke-width="0.7" fill="none"/>
+        <polygon points="${cx},${cy-s*0.08} ${cx-s*0.08},${cy+s*0.04} ${cx+s*0.08},${cy+s*0.04}" stroke="${c}" stroke-width="0.7" fill="none"/>
+        <!-- 5 downward triangles -->
+        <polygon points="${cx},${cy+s*0.38} ${cx-s*0.33},${cy-s*0.18} ${cx+s*0.33},${cy-s*0.18}" stroke="${c}" stroke-width="0.7" fill="none"/>
+        <polygon points="${cx},${cy+s*0.28} ${cx-s*0.24},${cy-s*0.12} ${cx+s*0.24},${cy-s*0.12}" stroke="${c}" stroke-width="0.7" fill="none"/>
+        <polygon points="${cx},${cy+s*0.18} ${cx-s*0.16},${cy-s*0.08} ${cx+s*0.16},${cy-s*0.08}" stroke="${c}" stroke-width="0.7" fill="none"/>
+        <polygon points="${cx},${cy+s*0.08} ${cx-s*0.08},${cy-s*0.04} ${cx+s*0.08},${cy-s*0.04}" stroke="${c}" stroke-width="0.7" fill="none"/>
+        <circle cx="${cx}" cy="${cy}" r="2" fill="${c}"/>
+      `;
+      break;
+    case 'bhuvaneshwari':
+      // Square with directional gates
+      inner = `
+        <circle cx="${cx}" cy="${cy}" r="${s*0.45}" stroke="${c}" stroke-width="0.8" fill="none"/>
+        <rect x="${cx-s*0.35}" y="${cy-s*0.35}" width="${s*0.7}" height="${s*0.7}" stroke="${c}" stroke-width="1" fill="none"/>
+        <rect x="${cx-s*0.28}" y="${cy-s*0.28}" width="${s*0.56}" height="${s*0.56}" stroke="${c}" stroke-width="0.6" fill="none" transform="rotate(45 ${cx} ${cy})"/>
+        <!-- 8 lotus petals -->
+        <g transform="translate(${cx} ${cy})">
+          ${[0,45,90,135,180,225,270,315].map(a => `
+            <ellipse cx="0" cy="-${s*0.22}" rx="${s*0.05}" ry="${s*0.10}" stroke="${c}" stroke-width="0.6" fill="none" transform="rotate(${a})"/>
+          `).join('')}
+        </g>
+        <circle cx="${cx}" cy="${cy}" r="2.5" fill="${c}"/>
+      `;
+      break;
+    case 'bhairavi':
+      // Upward fire triangle, 9-cornered
+      inner = `
+        <circle cx="${cx}" cy="${cy}" r="${s*0.45}" stroke="${c}" stroke-width="1" fill="none"/>
+        <polygon points="${cx},${cy-s*0.38} ${cx-s*0.33},${cy+s*0.20} ${cx+s*0.33},${cy+s*0.20}" stroke="${c}" stroke-width="1.4" fill="none"/>
+        <polygon points="${cx},${cy-s*0.26} ${cx-s*0.22},${cy+s*0.13} ${cx+s*0.22},${cy+s*0.13}" stroke="${c}" stroke-width="0.8" fill="none"/>
+        <polygon points="${cx},${cy-s*0.15} ${cx-s*0.13},${cy+s*0.08} ${cx+s*0.13},${cy+s*0.08}" stroke="${c}" stroke-width="0.6" fill="none"/>
+        <circle cx="${cx}" cy="${cy}" r="3" fill="${c}"/>
+      `;
+      break;
+    case 'chinnamasta':
+      // Hexagram (two interlocked triangles) with three streams
+      inner = `
+        <circle cx="${cx}" cy="${cy}" r="${s*0.45}" stroke="${c}" stroke-width="1" fill="none"/>
+        <polygon points="${cx},${cy-s*0.32} ${cx-s*0.28},${cy+s*0.16} ${cx+s*0.28},${cy+s*0.16}" stroke="${c}" stroke-width="1" fill="none"/>
+        <polygon points="${cx},${cy+s*0.32} ${cx-s*0.28},${cy-s*0.16} ${cx+s*0.28},${cy-s*0.16}" stroke="${c}" stroke-width="1" fill="none"/>
+        <!-- three streams -->
+        <line x1="${cx}" y1="${cy-s*0.1}" x2="${cx}" y2="${cy-s*0.35}" stroke="${c}" stroke-width="1"/>
+        <line x1="${cx-s*0.08}" y1="${cy-s*0.08}" x2="${cx-s*0.25}" y2="${cy-s*0.25}" stroke="${c}" stroke-width="1"/>
+        <line x1="${cx+s*0.08}" y1="${cy-s*0.08}" x2="${cx+s*0.25}" y2="${cy-s*0.25}" stroke="${c}" stroke-width="1"/>
+        <circle cx="${cx}" cy="${cy}" r="3" fill="${c}"/>
+      `;
+      break;
+    case 'dhumavati':
+      // Single muted triangle, sparse — smoke
+      inner = `
+        <circle cx="${cx}" cy="${cy}" r="${s*0.45}" stroke="${c}" stroke-width="0.6" stroke-dasharray="3,3" fill="none"/>
+        <polygon points="${cx},${cy+s*0.30} ${cx-s*0.26},${cy-s*0.15} ${cx+s*0.26},${cy-s*0.15}" stroke="${c}" stroke-width="0.8" fill="none" stroke-dasharray="2,2"/>
+        <!-- crow silhouette suggestion -->
+        <ellipse cx="${cx}" cy="${cy}" rx="${s*0.06}" ry="${s*0.03}" fill="${c}" opacity="0.6"/>
+        <line x1="${cx-s*0.06}" y1="${cy}" x2="${cx-s*0.10}" y2="${cy-s*0.03}" stroke="${c}" stroke-width="0.8"/>
+        <line x1="${cx+s*0.06}" y1="${cy}" x2="${cx+s*0.10}" y2="${cy-s*0.03}" stroke="${c}" stroke-width="0.8"/>
+        <circle cx="${cx}" cy="${cy-s*0.005}" r="1.5" fill="${c}"/>
+      `;
+      break;
+    case 'bagalamukhi':
+      // Yellow octagon with central pillar (stambha)
+      inner = `
+        <circle cx="${cx}" cy="${cy}" r="${s*0.45}" stroke="${c}" stroke-width="1" fill="none"/>
+        <polygon points="${[0,1,2,3,4,5,6,7].map(i => {
+          const a = (i*45 - 22.5) * Math.PI/180;
+          return `${cx + Math.cos(a)*s*0.36},${cy + Math.sin(a)*s*0.36}`;
+        }).join(' ')}" stroke="${c}" stroke-width="1" fill="none"/>
+        <polygon points="${cx},${cy-s*0.22} ${cx-s*0.19},${cy+s*0.12} ${cx+s*0.19},${cy+s*0.12}" stroke="${c}" stroke-width="1.2" fill="none"/>
+        <!-- central pillar -->
+        <line x1="${cx}" y1="${cy-s*0.12}" x2="${cx}" y2="${cy+s*0.12}" stroke="${c}" stroke-width="1.4"/>
+        <circle cx="${cx}" cy="${cy}" r="3" fill="${c}"/>
+      `;
+      break;
+    case 'matangi':
+      // Octagon with veena suggestion
+      inner = `
+        <circle cx="${cx}" cy="${cy}" r="${s*0.45}" stroke="${c}" stroke-width="0.8" fill="none"/>
+        <g transform="translate(${cx} ${cy})">
+          ${[0,60,120,180,240,300].map(a => `
+            <line x1="0" y1="0" x2="0" y2="-${s*0.32}" stroke="${c}" stroke-width="0.5" transform="rotate(${a})"/>
+          `).join('')}
+        </g>
+        <polygon points="${cx},${cy-s*0.30} ${cx-s*0.26},${cy+s*0.15} ${cx+s*0.26},${cy+s*0.15}" stroke="${c}" stroke-width="1" fill="none"/>
+        <polygon points="${cx},${cy+s*0.30} ${cx-s*0.26},${cy-s*0.15} ${cx+s*0.26},${cy-s*0.15}" stroke="${c}" stroke-width="1" fill="none" opacity="0.5"/>
+        <circle cx="${cx}" cy="${cy}" r="2.5" fill="${c}"/>
+      `;
+      break;
+    case 'kamala':
+      // Lotus with 8 petals inner + 16 outer
+      inner = `
+        <circle cx="${cx}" cy="${cy}" r="${s*0.46}" stroke="${c}" stroke-width="0.8" fill="none"/>
+        <g transform="translate(${cx} ${cy})">
+          ${Array.from({length:16},(_,i) => `
+            <ellipse cx="0" cy="-${s*0.34}" rx="${s*0.04}" ry="${s*0.10}" stroke="${c}" stroke-width="0.5" fill="none" transform="rotate(${i*22.5})"/>
+          `).join('')}
+        </g>
+        <circle cx="${cx}" cy="${cy}" r="${s*0.22}" stroke="${c}" stroke-width="0.7" fill="none"/>
+        <g transform="translate(${cx} ${cy})">
+          ${[0,45,90,135,180,225,270,315].map(a => `
+            <ellipse cx="0" cy="-${s*0.16}" rx="${s*0.045}" ry="${s*0.09}" stroke="${c}" stroke-width="0.7" fill="none" transform="rotate(${a})"/>
+          `).join('')}
+        </g>
+        <circle cx="${cx}" cy="${cy}" r="3" fill="${c}"/>
+      `;
+      break;
+  }
+
+  return `<svg width="${s}" height="${s}" viewBox="0 0 ${s} ${s}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+}
+
+/* ===========================================================
+   AUDIO — synthesized bija tone via Web Audio API
+   =========================================================== */
+function playBija(hz) {
+  try {
+    stopBija();
+    if (!state.audioCtx) state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const ctx = state.audioCtx;
+    const now = ctx.currentTime;
+
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    const osc2 = ctx.createOscillator(); // subtle 5th for richness
+
+    osc.type = 'sine'; osc.frequency.value = hz;
+    osc2.type = 'sine'; osc2.frequency.value = hz * 1.5;
+
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.linearRampToValueAtTime(0.12, now + 1.2);
+    gain.gain.linearRampToValueAtTime(0.12, now + 5.5);
+    gain.gain.linearRampToValueAtTime(0, now + 7);
+
+    const gain2 = ctx.createGain();
+    gain2.gain.setValueAtTime(0, now);
+    gain2.gain.linearRampToValueAtTime(0.04, now + 1.5);
+    gain2.gain.linearRampToValueAtTime(0.04, now + 5.5);
+    gain2.gain.linearRampToValueAtTime(0, now + 7);
+
+    osc.connect(gain).connect(ctx.destination);
+    osc2.connect(gain2).connect(ctx.destination);
+    osc.start(now); osc2.start(now);
+    osc.stop(now + 7.1); osc2.stop(now + 7.1);
+
+    state.currentOsc = [osc, osc2];
+  } catch(e) { console.warn('audio error', e); }
+}
+function stopBija() {
+  if (state.currentOsc) {
+    state.currentOsc.forEach(o => { try { o.stop(); } catch(e){} });
+    state.currentOsc = null;
+  }
+}
+
+/* ===========================================================
+   DIAGNOSTIC SCORING
+   =========================================================== */
+function computeResult() {
+  const scores = {};
+  MAHAVIDYAS.forEach(m => scores[m.id] = 0);
+
+  Object.values(state.diagnosticAnswers).forEach(answer => {
+    Object.entries(answer.weights).forEach(([id, w]) => {
+      scores[id] = (scores[id] || 0) + w;
+    });
+  });
+
+  const sorted = Object.entries(scores).sort((a,b) => b[1] - a[1]);
+  const primary = sorted[0][0];
+  const supporting1 = sorted[1][0];
+  const supporting2 = sorted[2][0];
+
+  // Vāra fallback (date only)
+  let natal = null;
+  if (state.birthDate) {
+    const d = new Date(state.birthDate);
+    if (!isNaN(d.getTime())) {
+      natal = WEEKDAY_NATAL[d.getDay()];
+    }
+  }
+
+  // Full Vimśottarī (date + time + tz)
+  let jyotish = null;
+  if (state.birthDate && state.birthTime && state.tzOffset !== null) {
+    try {
+      jyotish = computeJyotish(state.birthDate, state.birthTime, state.tzOffset);
+    } catch (e) {
+      console.warn('Jyotish calc failed', e);
+      jyotish = null;
+    }
+  }
+
+  state.result = { primary, supporting1, supporting2, natal, jyotish, scores };
+}
+
+/* ===========================================================
+   RENDER
+   =========================================================== */
+
+function setScreen(s) {
+  stopBija();
+  state.screen = s;
+  render();
+  window.scrollTo(0, 0);
+}
+
+function render() {
+  const app = document.getElementById('app');
+  let html = '';
+  switch(state.screen) {
+    case 'landing': html = renderLanding(); break;
+    case 'encyclopedia': html = renderEncyclopedia(); break;
+    case 'vidya-detail': html = renderVidyaDetail(); break;
+    case 'diagnostic-intro': html = renderDiagnosticIntro(); break;
+    case 'birthdate': html = renderBirthdate(); break;
+    case 'question': html = renderQuestion(); break;
+    case 'loading': html = renderLoading(); break;
+    case 'reveal': html = renderReveal(); break;
+    case 'methodology': html = renderMethodology(); break;
+  }
+  app.innerHTML = html;
+
+  if (state.screen === 'loading') {
+    setTimeout(() => { computeResult(); setScreen('reveal'); }, 2800);
+  }
+  if (state.screen === 'reveal') {
+    setTimeout(mountShareCard, 100);
+  }
+}
+
+/* ----- LANDING ----- */
+function renderLanding() {
+  return `
+    <div class="screen min-h-screen flex flex-col items-center justify-center px-6 py-16 fade-in">
+      <div class="text-center max-w-2xl mx-auto">
+        <div class="mb-6 flex justify-center breathe">
+          ${yantraSVG('tripura', 110)}
+        </div>
+        <p class="text-cream-soft text-xs tracking-widest uppercase mb-4">दश महाविद्या</p>
+        <h1 class="serif text-5xl md:text-7xl text-cream leading-tight mb-6">
+          Ten goddesses.<br/>
+          <span class="text-saffron italic">Ten directions.</span>
+        </h1>
+        <p class="text-cream-soft text-lg md:text-xl mb-2 font-light">
+          Which one is moving through you right now?
+        </p>
+        <p class="text-cream-soft text-sm mb-12 max-w-xl mx-auto italic opacity-80">
+          A diagnostic and field-guide to the Mahāvidyā tradition — sourced from the Mahābhāgavata Purāṇa, Toḍala Tantra, Saundarya Laharī, and the living lineage of Kāmākhyā.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <button onclick="setScreen('diagnostic-intro')" class="btn-primary w-full sm:w-auto">
+            Find My Living Frequency
+          </button>
+          <button onclick="setScreen('encyclopedia')" class="btn-ghost w-full sm:w-auto">
+            Explore the Ten
+          </button>
+        </div>
+        <p class="text-cream-soft text-xs mt-12 opacity-60">
+          No email. No data stored. ~3 minutes.
+        </p>
+      </div>
+      <div class="absolute bottom-4 left-0 right-0 text-center text-xs text-cream-soft opacity-40">
+        <button onclick="setScreen('methodology')" class="hover:text-saffron">Sources & Methodology</button>
+      </div>
+    </div>
+  `;
+}
+
+/* ----- ENCYCLOPEDIA ----- */
+function renderEncyclopedia() {
+  return `
+    <div class="screen min-h-screen px-6 py-12 fade-in">
+      <div class="max-w-5xl mx-auto">
+        <button onclick="setScreen('landing')" class="text-cream-soft text-sm mb-6 hover:text-saffron">← back</button>
+        <div class="text-center mb-10">
+          <p class="text-cream-soft text-xs tracking-widest uppercase mb-3">The Field Guide</p>
+          <h2 class="serif text-4xl md:text-5xl text-cream mb-3">The Ten Mahāvidyās</h2>
+          <p class="text-cream-soft italic max-w-2xl mx-auto">
+            Each goddess guards one of the ten directions, embodies a frequency of Śakti, and offers a distinct siddhi to the sincere seeker.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${MAHAVIDYAS.map(m => `
+            <div class="vidya-card" onclick="openVidya('${m.id}')">
+              <div class="vidya-card-yantra">${yantraSVG(m.id, 130)}</div>
+              <div class="relative z-10">
+                <div class="flex items-baseline gap-3 mb-1">
+                  <span class="text-cream-soft text-xs opacity-60">${String(m.order).padStart(2,'0')}</span>
+                  <span class="devanagari text-saffron text-2xl">${m.sanskrit}</span>
+                </div>
+                <h3 class="serif text-2xl text-cream mb-1">${m.name}</h3>
+                <p class="text-cream-soft text-sm italic mb-3 opacity-80">${m.epithet}</p>
+                <div class="flex flex-wrap gap-x-3 gap-y-1 text-xs text-cream-soft opacity-70">
+                  <span>${m.planet.split(' ')[0]}</span>
+                  <span>·</span>
+                  <span>${m.element.split(' ')[0]}</span>
+                  <span>·</span>
+                  <span>${m.direction}</span>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function openVidya(id) {
+  state.encyclopediaSelected = id;
+  setScreen('vidya-detail');
+}
+
+/* ----- VIDYA DETAIL ----- */
+function renderVidyaDetail() {
+  const m = ID_TO_VIDYA[state.encyclopediaSelected];
+  return `
+    <div class="screen min-h-screen px-6 py-12 fade-in">
+      <div class="max-w-3xl mx-auto">
+        <button onclick="setScreen('encyclopedia')" class="text-cream-soft text-sm mb-6 hover:text-saffron">← back to all ten</button>
+
+        <div class="text-center mb-10">
+          <div class="flex justify-center mb-4 breathe">${yantraSVG(m.id, 130)}</div>
+          <p class="text-cream-soft text-xs tracking-widest uppercase mb-3">Mahāvidyā ${String(m.order).padStart(2,'0')}</p>
+          <p class="devanagari text-5xl text-saffron mb-2">${m.sanskrit}</p>
+          <h2 class="serif text-4xl md:text-5xl text-cream mb-2">${m.name}</h2>
+          <p class="text-cream-soft italic text-lg">${m.epithet}</p>
+        </div>
+
+        <!-- Bija + audio -->
+        <div class="bg-card border border-indigo-line rounded p-6 mb-6 text-center">
+          <p class="text-cream-soft text-xs tracking-widest uppercase mb-3">Bīja Mantra</p>
+          <p class="devanagari text-5xl text-saffron mb-2">${m.bija}</p>
+          <p class="text-cream-soft text-sm italic mb-4">${m.bijaRoman}</p>
+          <button onclick="playBija(${m.audioHz})" class="btn-ghost text-sm">▶ hear the tone</button>
+          <p class="text-cream-soft text-xs mt-3 opacity-60">Sustained sine at ${m.audioHz}Hz · 7 seconds</p>
+        </div>
+
+        <!-- Full Mantra -->
+        <div class="bg-card border border-indigo-line rounded p-6 mb-6">
+          <p class="text-cream-soft text-xs tracking-widest uppercase mb-3">Full Mantra</p>
+          <p class="devanagari text-cream text-xl md:text-2xl leading-relaxed mb-3">${m.mantra}</p>
+          <p class="text-cream-soft text-sm italic">${m.mantraRoman}</p>
+        </div>
+
+        <!-- Quick facts -->
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-6">
+          ${[
+            ['Direction', m.direction],
+            ['Element', m.element],
+            ['Graha', m.planet],
+            ['Cakra', m.chakra],
+            ['Consort', m.consort],
+            ['Siddhi', m.siddhi],
+          ].map(([k,v]) => `
+            <div class="bg-card border border-indigo-line rounded p-3">
+              <p class="text-cream-soft text-xs uppercase tracking-wider opacity-60 mb-1">${k}</p>
+              <p class="text-cream text-sm">${v}</p>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- Detail sections -->
+        ${renderSection('Iconography', m.iconography)}
+        ${renderSection('Origin', m.origin)}
+        ${renderSection('Living Frequency', m.frequency, 'text-saffron')}
+        ${renderSection('Shadow Face', m.shadow)}
+        ${renderSection('Light Face', m.light)}
+        ${renderSection('A Practice For Today', m.sadhana, 'text-gold')}
+        ${renderSection('A Deeper Sādhanā Arc', m.deepen)}
+
+        <div class="bg-card border border-indigo-line rounded p-5 mb-8">
+          <p class="text-cream-soft text-xs uppercase tracking-wider opacity-60 mb-2">Primary Source Texts</p>
+          <p class="text-cream-soft text-sm italic">${m.sourceText}</p>
+        </div>
+
+        <div class="text-center mt-10">
+          <button onclick="setScreen('diagnostic-intro')" class="btn-primary">Take the diagnostic →</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderSection(label, body, heading = 'text-cream') {
+  return `
+    <div class="mb-6">
+      <p class="text-cream-soft text-xs uppercase tracking-widest opacity-60 mb-2">${label}</p>
+      <p class="serif ${heading} text-lg md:text-xl leading-relaxed">${body}</p>
+    </div>
+  `;
+}
+
+/* ----- DIAGNOSTIC INTRO ----- */
+function renderDiagnosticIntro() {
+  return `
+    <div class="screen min-h-screen flex flex-col items-center justify-center px-6 py-16 fade-in">
+      <div class="max-w-xl mx-auto text-center">
+        <div class="mb-6 flex justify-center breathe">${yantraSVG('kali', 90)}</div>
+        <p class="text-cream-soft text-xs tracking-widest uppercase mb-3">A Note Before You Begin</p>
+        <h2 class="serif text-3xl md:text-4xl text-cream mb-6">
+          Your living frequency is not your fixed type.
+        </h2>
+        <p class="text-cream-soft text-base md:text-lg leading-relaxed mb-4">
+          It is the goddess moving through you in this season — this week, this very hour. 
+          Other Mahāvidyās have led you here. Others will follow.
+        </p>
+        <p class="text-cream-soft text-base md:text-lg leading-relaxed mb-8 italic">
+          Seven questions. Answer from the body, not the idea of yourself.
+        </p>
+        <button onclick="setScreen('birthdate')" class="btn-primary">Begin →</button>
+      </div>
+    </div>
+  `;
+}
+
+/* ----- BIRTHDATE / JYOTISH INPUT ----- */
+function renderBirthdate() {
+  const today = new Date().toISOString().split('T')[0];
+  const browserTz = detectBrowserTz();
+  const currentTz = state.tzOffset !== null ? state.tzOffset : browserTz;
+
+  // Find matching label, or "custom"
+  let tzMatch = TZ_OPTIONS.find(o => o.offset === currentTz);
+  const tzValue = tzMatch ? String(currentTz) : 'custom';
+
+  return `
+    <div class="screen min-h-screen flex flex-col items-center justify-center px-6 py-16 fade-in">
+      <div class="max-w-xl mx-auto text-center w-full">
+        <div class="mb-6 flex justify-center breathe">${yantraSVG('bhuvaneshwari', 80)}</div>
+        <p class="text-cream-soft text-xs tracking-widest uppercase mb-3">Optional · The Natal Layer</p>
+        <h2 class="serif text-3xl md:text-4xl text-cream mb-4">
+          The chart layer of your reading
+        </h2>
+        <p class="text-cream-soft text-base mb-6 leading-relaxed">
+          Two ways to add depth: date alone uses the Vāra (weekday-ruler) system. 
+          Date + time + timezone unlocks your full Vimśottarī Mahādaśā — Janma Nakṣatra, 
+          current chapter, and current sub-period — including Rāhu (Chinnamastā) and Ketu (Dhūmāvatī).
+        </p>
+
+        <div class="bg-card border border-indigo-line rounded p-5 mb-4 text-left">
+          <label class="block text-cream-soft text-xs uppercase tracking-wider mb-2">Date of birth</label>
+          <input type="date" id="bdate"
+            class="bg-transparent border border-indigo-line rounded px-4 py-2 text-cream w-full focus:outline-none focus:border-saffron"
+            value="${state.birthDate || ''}"
+            max="${today}"/>
+        </div>
+
+        <div class="bg-card border border-indigo-line rounded p-5 mb-4 text-left">
+          <label class="block text-cream-soft text-xs uppercase tracking-wider mb-2">Time of birth <span class="opacity-60 normal-case">(unlocks full Jyotish)</span></label>
+          <input type="time" id="btime"
+            class="bg-transparent border border-indigo-line rounded px-4 py-2 text-cream w-full focus:outline-none focus:border-saffron"
+            value="${state.birthTime || ''}"/>
+          <p class="text-cream-soft text-xs mt-2 italic opacity-70">
+            Even approximate is useful. If unknown, leave blank — we'll fall back to the weekday-ruler.
+          </p>
+        </div>
+
+        <div class="bg-card border border-indigo-line rounded p-5 mb-6 text-left">
+          <label class="block text-cream-soft text-xs uppercase tracking-wider mb-2">Timezone at birth</label>
+          <select id="btz"
+            class="bg-transparent border border-indigo-line rounded px-4 py-2 text-cream w-full focus:outline-none focus:border-saffron">
+            ${TZ_OPTIONS.map(o => `
+              <option value="${o.offset}" ${o.offset === currentTz ? 'selected' : ''} style="background: #1A1530;">${o.label} (UTC${o.offset >= 0 ? '+' : ''}${o.offset})</option>
+            `).join('')}
+            <option value="custom" ${tzValue === 'custom' ? 'selected' : ''} style="background: #1A1530;">Custom hour offset…</option>
+          </select>
+          <input type="number" id="btzCustom" step="0.25" min="-12" max="14" placeholder="e.g. 5.5 for India"
+            class="bg-transparent border border-indigo-line rounded px-4 py-2 text-cream w-full mt-2 focus:outline-none focus:border-saffron"
+            value="${tzValue === 'custom' ? currentTz : ''}"
+            style="display: ${tzValue === 'custom' ? 'block' : 'none'};"/>
+          <p class="text-cream-soft text-xs mt-2 italic opacity-70">
+            Default detected from your browser. Override if you were born in a different timezone.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 justify-center mb-4">
+          <button onclick="saveBirthAndContinue()" class="btn-primary">Continue with chart layer</button>
+          <button onclick="skipBirthAndContinue()" class="btn-ghost">Skip — diagnostic only</button>
+        </div>
+        <p class="text-cream-soft text-xs opacity-50 max-w-md mx-auto">
+          Note: Bhairavī (Lagna / Ascendant) requires latitude+longitude — not in this version. 
+          Nine of ten goddesses are reachable via Vimśottarī.
+        </p>
+      </div>
+      <script>
+        document.getElementById('btz').addEventListener('change', function(e) {
+          document.getElementById('btzCustom').style.display = (e.target.value === 'custom') ? 'block' : 'none';
+        });
+      <\/script>
+    </div>
+  `;
+}
+
+function saveBirthAndContinue() {
+  const d = document.getElementById('bdate').value;
+  const t = document.getElementById('btime').value;
+  const tzSel = document.getElementById('btz').value;
+  const tzCustom = parseFloat(document.getElementById('btzCustom').value);
+
+  state.birthDate = d || null;
+  state.birthTime = t || null;
+  if (tzSel === 'custom') {
+    state.tzOffset = !isNaN(tzCustom) ? tzCustom : detectBrowserTz();
+  } else {
+    state.tzOffset = parseFloat(tzSel);
+  }
+  state.qIndex = 0;
+  setScreen('question');
+}
+function skipBirthAndContinue() {
+  state.birthDate = null;
+  state.birthTime = null;
+  state.tzOffset = null;
+  state.qIndex = 0;
+  setScreen('question');
+}
+
+/* ----- QUESTION ----- */
+function renderQuestion() {
+  const q = QUESTIONS[state.qIndex];
+  const total = QUESTIONS.length;
+  return `
+    <div class="screen min-h-screen flex flex-col px-6 py-10 fade-in">
+      <div class="max-w-2xl mx-auto w-full">
+        <!-- Progress -->
+        <div class="flex justify-center gap-2 mb-10 mt-4">
+          ${QUESTIONS.map((_,i) => `
+            <div class="progress-dot ${i < state.qIndex ? 'done' : ''} ${i === state.qIndex ? 'active' : ''}"></div>
+          `).join('')}
+        </div>
+
+        <div class="text-center mb-8">
+          <p class="text-cream-soft text-xs tracking-widest uppercase mb-2">${state.qIndex+1} of ${total}</p>
+          <h2 class="serif text-2xl md:text-3xl text-cream leading-snug mb-3">${q.text}</h2>
+          ${q.sub ? `<p class="text-cream-soft text-sm italic opacity-80">${q.sub}</p>` : ''}
+        </div>
+
+        <div class="space-y-3 mb-8">
+          ${q.options.map((o, i) => `
+            <button class="option-card w-full" onclick="answer(${i})">
+              <p class="serif text-cream text-lg">${o.label}</p>
+            </button>
+          `).join('')}
+        </div>
+
+        ${state.qIndex > 0 ? `
+          <div class="text-center">
+            <button onclick="prevQuestion()" class="text-cream-soft text-sm hover:text-saffron">← previous</button>
+          </div>
+        ` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function answer(optIdx) {
+  const q = QUESTIONS[state.qIndex];
+  state.diagnosticAnswers[q.id] = q.options[optIdx];
+  if (state.qIndex < QUESTIONS.length - 1) {
+    state.qIndex++;
+    setScreen('question');
+  } else {
+    setScreen('loading');
+  }
+}
+function prevQuestion() {
+  if (state.qIndex > 0) {
+    state.qIndex--;
+    setScreen('question');
+  }
+}
+
+/* ----- LOADING ----- */
+function renderLoading() {
+  const lines = [
+    'Reading the ten directions...',
+    'Consulting the Toḍala Tantra...',
+    'Tracing your sound-body...',
+    'Listening for the goddess moving through you...',
+  ];
+  return `
+    <div class="screen min-h-screen flex flex-col items-center justify-center px-6 fade-in">
+      <div class="mb-8 breathe">${yantraSVG('chinnamasta', 140)}</div>
+      <p class="text-cream-soft text-sm italic mb-6" id="loadtxt">${lines[0]}</p>
+      <div><span class="loading-dot"></span><span class="loading-dot"></span><span class="loading-dot"></span></div>
+      <script>
+        let i = 0;
+        const lns = ${JSON.stringify(lines)};
+        const t = setInterval(() => {
+          i++;
+          if (i >= lns.length) { clearInterval(t); return; }
+          const el = document.getElementById('loadtxt');
+          if (el) el.textContent = lns[i];
+        }, 650);
+      <\/script>
+    </div>
+  `;
+}
+
+/* ----- NATAL / JYOTISH LAYER (used inside reveal) ----- */
+function renderNatalLayer(primary) {
+  const r = state.result;
+  // Full Jyotish path
+  if (r.jyotish && r.jyotish.hasTime) {
+    const j = r.jyotish;
+    const janma = ID_TO_VIDYA[j.janmaGoddess];
+    const maha = ID_TO_VIDYA[j.mahadashaGoddess];
+    const antar = ID_TO_VIDYA[j.antardashaGoddess];
+
+    // Detect alignments
+    const alignments = [];
+    if (primary.id === maha.id) alignments.push({ type: 'maha-primary', text: `<strong>Rare alignment.</strong> The goddess of this hour and the goddess of this chapter are the same. ${maha.name} is not visiting — you are inside her sādhanā.` });
+    if (primary.id === antar.id && primary.id !== maha.id) alignments.push({ type: 'antar-primary', text: `Your living frequency matches the current Antardaśā. The diagnostic and the chart agree on this season.` });
+    if (primary.id === janma.id && primary.id !== maha.id) alignments.push({ type: 'janma-primary', text: `The goddess of your birth has returned as the goddess of your now — an old contract resurfacing.` });
+    if (maha.id === antar.id) alignments.push({ type: 'double', text: `Doubled period — ${maha.name} within ${maha.name}. Her influence is at its most concentrated.` });
+
+    return `
+      <div class="mb-6">
+        <div class="flex items-baseline justify-between mb-3">
+          <p class="text-gold text-xs tracking-widest uppercase opacity-80">The Three Currents of Your Chart</p>
+          <p class="text-cream-soft text-xs italic opacity-50 desktop-only">Vimśottarī Mahādaśā</p>
+        </div>
+
+        <!-- JANMA NAKṢATRA -->
+        <div class="bg-card border border-indigo-line rounded p-5 mb-3" style="background: linear-gradient(90deg, rgba(212,175,55,0.05) 0%, var(--bg-card) 100%);">
+          <div class="flex items-baseline justify-between mb-2">
+            <p class="text-cream-soft text-xs uppercase tracking-wider opacity-70">Janma Nakṣatra · Foundational</p>
+            <p class="devanagari text-saffron text-lg desktop-only">${j.nakshatra.deva}</p>
+          </div>
+          <p class="serif text-cream text-lg md:text-xl mb-1">
+            ${j.nakshatra.name}, ruled by ${GRAHA_DEVA[j.janmaLord]} (${j.janmaLord})
+          </p>
+          <div class="flex items-baseline gap-3 mb-1">
+            <span class="devanagari text-saffron text-2xl">${janma.sanskrit}</span>
+            <span class="serif text-cream text-lg">${janma.name}</span>
+            <span class="text-cream-soft text-sm italic opacity-70">${janma.epithet}</span>
+          </div>
+          <p class="text-cream-soft text-sm italic mt-2 opacity-80">
+            The goddess who has been with you since the first breath — the long current beneath every other season.
+          </p>
+        </div>
+
+        <!-- MAHĀDAŚĀ -->
+        <div class="bg-card border border-indigo-line rounded p-5 mb-3" style="background: linear-gradient(90deg, rgba(255,153,51,0.06) 0%, var(--bg-card) 100%);">
+          <div class="flex items-baseline justify-between mb-2">
+            <p class="text-cream-soft text-xs uppercase tracking-wider opacity-70">Mahādaśā · Your Chapter</p>
+            <p class="text-saffron text-xs opacity-80">${fmtRemaining(j.mahadashaYearsRemaining)}</p>
+          </div>
+          <p class="serif text-cream text-lg md:text-xl mb-1">
+            ${GRAHA_DEVA[j.currentMahadasha]} (${j.currentMahadasha}) Mahādaśā
+          </p>
+          <p class="text-cream-soft text-xs mb-2 opacity-60">
+            ${fmtMonthYear(j.mahadashaStartMs)} → ${fmtMonthYear(j.mahadashaEndMs)}
+          </p>
+          <div class="flex items-baseline gap-3 mb-1">
+            <span class="devanagari text-saffron text-2xl">${maha.sanskrit}</span>
+            <span class="serif text-cream text-lg">${maha.name}</span>
+            <span class="text-cream-soft text-sm italic opacity-70">${maha.epithet}</span>
+          </div>
+          <p class="text-cream-soft text-sm italic mt-2 opacity-80">
+            The chapter of your life ruled by ${maha.name}'s frequency. ${maha.light.split('.')[0]}.
+          </p>
+        </div>
+
+        <!-- ANTARDAŚĀ -->
+        <div class="bg-card border border-indigo-line rounded p-5 mb-3" style="background: linear-gradient(90deg, rgba(124,109,193,0.06) 0%, var(--bg-card) 100%);">
+          <div class="flex items-baseline justify-between mb-2">
+            <p class="text-cream-soft text-xs uppercase tracking-wider opacity-70">Antardaśā · This Season</p>
+            <p class="text-cream-soft text-xs opacity-80">until ${fmtMonthYear(j.antardashaEndMs)}</p>
+          </div>
+          <p class="serif text-cream text-lg md:text-xl mb-1">
+            ${j.currentAntardasha}-in-${j.currentMahadasha}
+          </p>
+          <div class="flex items-baseline gap-3 mb-1">
+            <span class="devanagari text-saffron text-2xl">${antar.sanskrit}</span>
+            <span class="serif text-cream text-lg">${antar.name}</span>
+            <span class="text-cream-soft text-sm italic opacity-70">${antar.epithet}</span>
+          </div>
+          <p class="text-cream-soft text-sm italic mt-2 opacity-80">
+            The sub-period — the immediate weather inside ${maha.name}'s long climate.
+          </p>
+        </div>
+
+        ${alignments.length > 0 ? `
+          <div class="border-l-2 border-saffron pl-4 mt-4 mb-2">
+            ${alignments.map(a => `<p class="serif text-saffron text-base md:text-lg italic leading-relaxed mb-2">${a.text}</p>`).join('')}
+          </div>
+        ` : ''}
+
+        <p class="text-cream-soft text-xs opacity-50 mt-3 text-center">
+          Janma Nakṣatra computed from Moon's sidereal longitude · Lahiri ayanāṃśa · Vimśottarī Mahādaśā
+        </p>
+      </div>
+    `;
+  }
+
+  // Vāra fallback path (date only, no time)
+  if (r.natal) {
+    const natalV = ID_TO_VIDYA[r.natal.vidya];
+    return `
+      <div class="bg-card border-l-4 border-saffron rounded p-5 mb-6" style="border-left-color: var(--saffron); background: linear-gradient(90deg, rgba(255,153,51,0.08) 0%, var(--bg-card) 100%);">
+        <p class="text-cream-soft text-xs tracking-widest uppercase mb-2 opacity-70">Your Vāra (Weekday) Mahāvidyā</p>
+        <div class="flex items-baseline gap-3 mb-2">
+          <span class="devanagari text-saffron text-3xl">${natalV.sanskrit}</span>
+          <span class="serif text-cream text-xl">${natalV.name}</span>
+        </div>
+        <p class="text-cream-soft text-sm leading-relaxed">
+          You were born on a ${r.natal.day} — the day of ${r.natal.planet}. 
+          ${natalV.name} has been the long current beneath all your seasons. 
+          ${primary.id === natalV.id ? 'Right now she is also your living frequency — a rare alignment of natal and present.' : `Right now ${primary.name} is moving across her, foreground over ground.`}
+        </p>
+        <p class="text-cream-soft text-xs italic opacity-60 mt-3">
+          For your full Vimśottarī Mahādaśā (including Rāhu and Ketu's goddesses), retake with your birth time.
+        </p>
+      </div>
+    `;
+  }
+
+  return '';
+}
+
+/* ----- REVEAL ----- */
+function renderReveal() {
+  const r = state.result;
+  const primary = ID_TO_VIDYA[r.primary];
+  const s1 = ID_TO_VIDYA[r.supporting1];
+  const s2 = ID_TO_VIDYA[r.supporting2];
+
+  return `
+    <div class="screen min-h-screen px-6 py-12 fade-in">
+      <div class="max-w-3xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-8">
+          <p class="text-cream-soft text-xs tracking-widest uppercase mb-3 opacity-60">Your Living Frequency Is</p>
+          <div class="flex justify-center mb-5 breathe pulse-glow">${yantraSVG(primary.id, 160)}</div>
+          <p class="devanagari text-saffron text-6xl md:text-7xl mb-2">${primary.sanskrit}</p>
+          <h2 class="serif text-3xl md:text-4xl text-cream mb-2">${primary.name}</h2>
+          <p class="text-cream-soft text-lg italic">${primary.epithet}</p>
+        </div>
+
+        <!-- The Frequency -->
+        <div class="bg-card border border-indigo-line rounded p-6 mb-6">
+          <p class="text-cream-soft text-xs tracking-widest uppercase mb-3 opacity-60">What This Means</p>
+          <p class="serif text-cream text-xl md:text-2xl leading-relaxed mb-4">${primary.frequency}</p>
+        </div>
+
+        <!-- Bija audio -->
+        <div class="bg-card border border-indigo-line rounded p-5 mb-6 text-center">
+          <p class="text-cream-soft text-xs tracking-widest uppercase mb-2 opacity-60">Her Sound In You</p>
+          <p class="devanagari text-saffron text-4xl mb-1">${primary.bija}</p>
+          <p class="text-cream-soft text-sm italic mb-3">${primary.bijaRoman}</p>
+          <button onclick="playBija(${primary.audioHz})" class="btn-ghost text-sm">▶ hear her tone</button>
+        </div>
+
+        <!-- Three traits -->
+        <div class="grid grid-cols-3 gap-3 mb-6">
+          <div class="bg-card border border-indigo-line rounded p-3 text-center">
+            <p class="text-cream-soft text-xs uppercase tracking-wider opacity-60 mb-1">Element</p>
+            <p class="text-cream text-sm">${primary.element.split(' ')[0]}</p>
+          </div>
+          <div class="bg-card border border-indigo-line rounded p-3 text-center">
+            <p class="text-cream-soft text-xs uppercase tracking-wider opacity-60 mb-1">Graha</p>
+            <p class="text-cream text-sm">${primary.planet.split(' ')[0]}</p>
+          </div>
+          <div class="bg-card border border-indigo-line rounded p-3 text-center">
+            <p class="text-cream-soft text-xs uppercase tracking-wider opacity-60 mb-1">Siddhi</p>
+            <p class="text-cream text-sm">${primary.siddhi.split('—')[0].trim()}</p>
+          </div>
+        </div>
+
+        <!-- Natal / Jyotish Layer -->
+        ${renderNatalLayer(primary)}
+
+        <!-- Supporting frequencies -->
+        <div class="mb-6">
+          <p class="text-cream-soft text-xs tracking-widest uppercase mb-3 opacity-60">Also Moving Through You</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${[s1, s2].map(s => `
+              <div class="vidya-card" onclick="openVidya('${s.id}')">
+                <div class="vidya-card-yantra">${yantraSVG(s.id, 100)}</div>
+                <div class="relative z-10">
+                  <span class="devanagari text-saffron text-xl">${s.sanskrit}</span>
+                  <h4 class="serif text-cream text-lg">${s.name}</h4>
+                  <p class="text-cream-soft text-xs italic opacity-80">${s.epithet}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Today's practice -->
+        <div class="bg-card border border-indigo-line rounded p-6 mb-6" style="background: linear-gradient(135deg, rgba(212,175,55,0.05) 0%, var(--bg-card) 100%);">
+          <p class="text-cream-soft text-xs tracking-widest uppercase mb-3 opacity-70">A Practice For Today</p>
+          <p class="serif text-gold text-lg md:text-xl leading-relaxed mb-4">${primary.sadhana}</p>
+          <details class="mt-4">
+            <summary class="text-cream-soft text-sm cursor-pointer hover:text-saffron">→ deepen this into a longer arc</summary>
+            <p class="text-cream-soft text-sm leading-relaxed mt-3 italic">${primary.deepen}</p>
+          </details>
+        </div>
+
+        <!-- Source citation -->
+        <div class="text-center mb-8">
+          <p class="text-cream-soft text-xs opacity-50">
+            Primary sources: ${primary.sourceText}
+          </p>
+        </div>
+
+        <!-- Share -->
+        <div class="bg-card border border-indigo-line rounded p-6 mb-8 text-center">
+          <p class="text-cream-soft text-xs tracking-widest uppercase mb-4 opacity-70">Share Your Frequency</p>
+          <div class="flex flex-col sm:flex-row gap-3 justify-center">
+            <button onclick="downloadShareCard()" class="btn-primary">Download card (PNG)</button>
+            <button onclick="nativeShare()" class="btn-ghost">Share</button>
+          </div>
+          <p class="text-cream-soft text-xs mt-4 opacity-60">1080 × 1350 · ready for Instagram and X</p>
+        </div>
+
+        <!-- Footer actions -->
+        <div class="flex flex-col sm:flex-row gap-3 justify-center pb-8">
+          <button onclick="openVidya('${primary.id}')" class="btn-ghost text-sm">Read her full entry →</button>
+          <button onclick="restartDiagnostic()" class="btn-ghost text-sm">Take again</button>
+          <button onclick="setScreen('encyclopedia')" class="btn-ghost text-sm">Explore all ten</button>
+        </div>
+
+        <div class="text-center pb-6">
+          <button onclick="setScreen('methodology')" class="text-cream-soft text-xs opacity-50 hover:text-saffron">Sources & methodology</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function restartDiagnostic() {
+  state.diagnosticAnswers = {};
+  state.qIndex = 0;
+  state.result = null;
+  setScreen('diagnostic-intro');
+}
+
+/* ----- SHARE CARD ----- */
+function mountShareCard() {
+  const m = ID_TO_VIDYA[state.result.primary];
+  const j = state.result.jyotish;
+  const mahaV = (j && j.hasTime) ? ID_TO_VIDYA[j.mahadashaGoddess] : null;
+  const showMaha = mahaV && mahaV.id !== m.id;
+
+  const mount = document.getElementById('share-card-mount');
+  mount.innerHTML = `
+    <div id="share-card" style="
+      width: 1080px; height: 1350px;
+      background: linear-gradient(155deg, #0F0A1E 0%, #1A1530 50%, ${m.color} 130%);
+      position: relative; overflow: hidden;
+      font-family: 'Cormorant Garamond', serif;
+      color: #F4EBD0; padding: 80px 70px;
+      display: flex; flex-direction: column; justify-content: space-between;">
+
+      <!-- yantra watermark -->
+      <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); opacity:0.18;">
+        ${yantraSVG(m.id, 760)}
+      </div>
+
+      <!-- top brand -->
+      <div style="position: relative; z-index: 2; text-align: center;">
+        <p style="font-family: 'Inter', sans-serif; font-size: 18px; letter-spacing: 6px; color: #C9BFAE; opacity: 0.7; text-transform: uppercase;">दश महाविद्या · Living Frequency</p>
+      </div>
+
+      <!-- center: name + epithet -->
+      <div style="position: relative; z-index: 2; text-align: center;">
+        <p style="font-family: 'Inter', sans-serif; font-size: 16px; letter-spacing: 4px; color: #C9BFAE; opacity: 0.6; text-transform: uppercase; margin-bottom: 24px;">My living frequency is</p>
+        <p style="font-family: 'Tiro Devanagari Sanskrit', serif; font-size: 140px; color: #FF9933; line-height: 1; margin-bottom: 18px;">${m.sanskrit}</p>
+        <p style="font-size: 84px; color: #F4EBD0; line-height: 1; margin-bottom: 22px; font-weight: 500;">${m.name}</p>
+        <p style="font-size: 42px; color: #D4AF37; font-style: italic; line-height: 1.2;">${m.epithet}</p>
+        ${showMaha ? `
+          <p style="font-family: 'Inter', sans-serif; font-size: 22px; color: #C9BFAE; opacity: 0.75; margin-top: 30px; letter-spacing: 1px;">
+            inside the long chapter of <span style="color: #D4AF37;">${mahaV.name}</span>
+          </p>
+        ` : ''}
+      </div>
+
+      <!-- bija -->
+      <div style="position: relative; z-index: 2; text-align: center;">
+        <div style="font-family: 'Tiro Devanagari Sanskrit', serif; font-size: 100px; color: #FF9933; line-height: 1; margin-bottom: 8px;">${m.bija}</div>
+        <p style="font-family: 'Inter', sans-serif; font-size: 22px; color: #C9BFAE; font-style: italic;">${m.bijaRoman}</p>
+      </div>
+
+      <!-- traits row -->
+      <div style="position: relative; z-index: 2; display: flex; justify-content: space-around; text-align: center;">
+        <div>
+          <p style="font-family: 'Inter', sans-serif; font-size: 16px; letter-spacing: 3px; color: #C9BFAE; opacity: 0.6; text-transform: uppercase; margin-bottom: 8px;">Element</p>
+          <p style="font-size: 32px; color: #F4EBD0;">${m.element.split(' ')[0]}</p>
+        </div>
+        <div>
+          <p style="font-family: 'Inter', sans-serif; font-size: 16px; letter-spacing: 3px; color: #C9BFAE; opacity: 0.6; text-transform: uppercase; margin-bottom: 8px;">Graha</p>
+          <p style="font-size: 32px; color: #F4EBD0;">${m.planet.split(' ')[0]}</p>
+        </div>
+        <div>
+          <p style="font-family: 'Inter', sans-serif; font-size: 16px; letter-spacing: 3px; color: #C9BFAE; opacity: 0.6; text-transform: uppercase; margin-bottom: 8px;">Direction</p>
+          <p style="font-size: 32px; color: #F4EBD0;">${m.direction}</p>
+        </div>
+      </div>
+
+      <!-- footer -->
+      <div style="position: relative; z-index: 2; text-align: center;">
+        <p style="font-family: 'Inter', sans-serif; font-size: 18px; letter-spacing: 4px; color: #C9BFAE; opacity: 0.5; text-transform: uppercase;">Dasha Mahāvidyā · Ten goddesses · Ten directions</p>
+      </div>
+    </div>
+  `;
+}
+
+async function downloadShareCard() {
+  try {
+    const node = document.getElementById('share-card');
+    if (!node) { alert('Share card not ready. Try again in a moment.'); return; }
+    const dataUrl = await htmlToImage.toPng(node, {
+      pixelRatio: 1.5,
+      width: 1080,
+      height: 1350,
+      backgroundColor: '#0F0A1E',
+    });
+    const link = document.createElement('a');
+    link.download = `mahavidya-${state.result.primary}.png`;
+    link.href = dataUrl;
+    link.click();
+  } catch(e) {
+    console.error(e);
+    alert('Could not generate image. On some mobile browsers, try the Share button instead.');
+  }
+}
+
+async function nativeShare() {
+  const m = ID_TO_VIDYA[state.result.primary];
+  const text = `My living Mahāvidyā frequency is ${m.name} — ${m.epithet.toLowerCase()}. ${m.bija}`;
+  try {
+    if (navigator.share) {
+      // Try to share with the image if possible
+      const node = document.getElementById('share-card');
+      if (node && navigator.canShare) {
+        try {
+          const dataUrl = await htmlToImage.toPng(node, { pixelRatio: 1.5, width: 1080, height: 1350, backgroundColor: '#0F0A1E' });
+          const blob = await (await fetch(dataUrl)).blob();
+          const file = new File([blob], `mahavidya-${state.result.primary}.png`, { type: 'image/png' });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], text });
+            return;
+          }
+        } catch(e) { /* fall through to text-only share */ }
+      }
+      await navigator.share({ text, title: 'Dasha Mahavidya' });
+    } else {
+      await navigator.clipboard.writeText(text);
+      alert('Copied to clipboard:\n\n' + text);
+    }
+  } catch(e) {
+    console.error(e);
+  }
+}
+
+/* ----- METHODOLOGY ----- */
+function renderMethodology() {
+  return `
+    <div class="screen min-h-screen px-6 py-12 fade-in">
+      <div class="max-w-3xl mx-auto">
+        <button onclick="setScreen('landing')" class="text-cream-soft text-sm mb-6 hover:text-saffron">← back</button>
+        <h2 class="serif text-4xl text-cream mb-3">Sources & Methodology</h2>
+        <p class="text-cream-soft italic mb-10">A note on what this app is — and what it isn't.</p>
+
+        <div class="space-y-8 text-cream-soft leading-relaxed">
+
+          <div>
+            <h3 class="serif text-cream text-2xl mb-3">The Tradition</h3>
+            <p>The Daśa Mahāvidyā — the Ten Great Wisdom Goddesses — are a group of ten Tantric forms of the Divine Mother. The origin narrative is drawn from the <em class="text-saffron">Mahābhāgavata Purāṇa</em>, in which Satī, denied permission by Śiva to attend her father Dakṣa's sacrifice, multiplies herself into ten forms guarding the ten directions until Śiva relents. The development of the Mahāvidyā cycle represents a turning point in the history of Śāktism — the rise of bhakti within tantra, reaching its zenith around 1700 CE.</p>
+          </div>
+
+          <div>
+            <h3 class="serif text-cream text-2xl mb-3">Primary Texts Drawn On</h3>
+            <ul class="space-y-2 text-sm">
+              <li>· <em class="text-saffron">Mahābhāgavata Purāṇa</em> — origin narrative</li>
+              <li>· <em class="text-saffron">Toḍala Tantra</em> — canonical sequence and iconography of all ten</li>
+              <li>· <em class="text-saffron">Kālikā Purāṇa</em> — Kālī, Tārā, and Kāmākhyā lineage</li>
+              <li>· <em class="text-saffron">Devī Bhāgavata Purāṇa</em> — variant origin and Bhuvaneśvarī's sovereignty</li>
+              <li>· <em class="text-saffron">Saundarya Laharī</em> (Ādi Śaṅkarācārya) — Tripura Sundarī / Śrī Vidyā</li>
+              <li>· <em class="text-saffron">Lalitā Sahasranāma</em> — the thousand names of Tripura Sundarī</li>
+              <li>· <em class="text-saffron">Mantra Mahārṇava, Tantrasāra, Yoginī Tantra</em> — mantric and yantric detail</li>
+              <li>· David Frawley — <em>Tantric Yoga and the Wisdom Goddesses</em>, drawing on the Gaṇapati Muni / Ramaṇa Maharṣi lineage, for planetary correspondences</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="serif text-cream text-2xl mb-3">On Variants</h3>
+            <p>The tradition is not monolithic. The <em>Mahābhāgavata Purāṇa</em> and <em>Bṛhaddharma Purāṇa</em> list Ṣoḍaśī as Tripura Sundarī under her other name; the <em>Guhyātiguhya Tantra</em> associates the Mahāvidyās with the daśa avatāras of Viṣṇu. Planetary correspondences vary between Tantric astrology lineages — Tripura Sundarī is mapped to Mercury in some streams and to the Moon in others; Bhairavī to the Ascendant in one stream and to Mars in another. We have stated the most commonly cited mapping and noted the variant where it matters.</p>
+          </div>
+
+          <div>
+            <h3 class="serif text-cream text-2xl mb-3">The Diagnostic</h3>
+            <p>The seven-question diagnostic is a Jungian-archetypal instrument adapted to Śākta tantra. It is not śāstra-pramāṇa (scripturally authoritative). Each question maps to one of seven axes the tradition treats as distinct: relationship to time, what is being transformed, dominant tattva (element) in the body, texture of the inner voice, relationship to the world, the kind of guide one is asking for, and the siddhi one secretly desires.</p>
+            <p class="mt-3">The classical grouping behind the scoring: Kālī, Chinnamastā, Bagalāmukhī and Dhūmāvatī are characterized by force (ugra); Sundarī, Bhuvaneśvarī, Bhairavī, Mātaṅgī and Kamalā by light, delight, and beauty (saumya / mixed); Tārā stands between, sharing characteristics of both.</p>
+          </div>
+
+          <div>
+            <h3 class="serif text-cream text-2xl mb-3">The Natal / Jyotish Layer</h3>
+            <p>The optional birth-data input runs two different systems depending on what you provide.</p>
+            <p class="mt-3"><strong class="text-saffron">Date alone</strong> uses the <em>Vāra</em> system from Vedic astrology — each weekday is ruled by one of the seven classical planets (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn), and each of those planets is mapped to a Mahāvidyā. This covers seven of the ten goddesses.</p>
+            <p class="mt-3"><strong class="text-saffron">Date + time + timezone</strong> unlocks full <em>Vimśottarī Mahādaśā</em>, the primary timing system of classical Jyotish. We compute:</p>
+            <ul class="mt-3 space-y-1 text-sm ml-4">
+              <li>· <strong>Janma Nakṣatra</strong> — the lunar constellation at your birth, derived from the Moon's sidereal longitude at the birth moment.</li>
+              <li>· <strong>Currently running Mahādaśā</strong> — the planetary period (chapter) of your life, 6–19 years long depending on the ruling graha.</li>
+              <li>· <strong>Currently running Antardaśā</strong> — the sub-period inside the Mahādaśā, finer-grain timing of months to years.</li>
+            </ul>
+            <p class="mt-3">The Vimśottarī cycle runs in a fixed order — Ketu (7yr) → Venus (20) → Sun (6) → Moon (10) → Mars (7) → Rāhu (18) → Jupiter (16) → Saturn (19) → Mercury (17), totaling 120 years. Which lord runs first depends on which nakṣatra the Moon was in at birth; how much of that first period was already elapsed depends on where exactly the Moon was within the nakṣatra. This makes Rāhu (→ Chinnamastā) and Ketu (→ Dhūmāvatī) reachable, which the Vāra system cannot do.</p>
+          </div>
+
+          <div>
+            <h3 class="serif text-cream text-2xl mb-3">On Calculation Accuracy</h3>
+            <p>This is a single-file in-browser tool — no Swiss Ephemeris, no server calls. The Moon's longitude is computed using a simplified ELP-2000 series (from Jean Meeus, <em>Astronomical Algorithms</em>), accurate to roughly 0.5° — well within the 13°20' width of a nakṣatra. The ayanāṃśa used is Lahiri, the official Indian government standard, computed with a linear approximation accurate to ~1 arc-minute for the modern era.</p>
+            <p class="mt-3">If you do not provide a birth time, we default to 12:00 noon local. The Moon moves about 13° per day (one full nakṣatra), so a noon default can shift your reading by one nakṣatra in either direction near a boundary. For genuinely precise Jyotish, use a professional astrologer with proper ephemeris software and your verified birth time.</p>
+            <p class="mt-3"><strong class="text-saffron">Bhairavī</strong> in the Mahāvidyā correspondence chart belongs to the Ascendant (Lagna) — and Lagna cannot be computed without latitude + longitude of birth. This means Bhairavī as a <em>natal</em> goddess requires a full birth chart, beyond what this tool computes. She remains reachable through the diagnostic.</p>
+          </div>
+
+          <div>
+            <h3 class="serif text-cream text-2xl mb-3">The Bīja Audio</h3>
+            <p>The synthesized tones are sustained sine waves at frequencies traditionally associated with each goddess's cakra (256Hz mūlādhāra → 480Hz sahasrāra). They are not substitutes for the actual oral bīja mantra received from a guru. Pronunciation of bīja sounds is more than frequency — it includes intonation, length (mātrā), and the inner posture of the sādhaka.</p>
+          </div>
+
+          <div>
+            <h3 class="serif text-cream text-2xl mb-3">What This App Is Not</h3>
+            <p>This is not a substitute for dīkṣā (initiation), a living guru, or the embodied transmission of the Śākta lineages. It is a field-guide and a mirror — a way for a sincere seeker to enter the tradition with vocabulary, source-references, and a question to sit with. The serious sādhanā of any single Mahāvidyā has traditionally required a guru, a guru-paramparā, and years.</p>
+          </div>
+
+          <div>
+            <h3 class="serif text-cream text-2xl mb-3">Data Integrity</h3>
+            <p>No data is stored. No telemetry. Your birth date and answers exist only in your browser, only for this session. Refresh and it's gone.</p>
+          </div>
+
+        </div>
+
+        <div class="text-center mt-12 mb-8">
+          <button onclick="setScreen('landing')" class="btn-primary">Back to the beginning</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ===========================================================
+   INIT
+   =========================================================== */
+render();
+</script>
+</body>
+</html>
